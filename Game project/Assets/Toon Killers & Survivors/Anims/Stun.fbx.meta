@@ -1,0 +1,1384 @@
+fileFormatVersion: 2
+guid: 626ef32b14414e34d8b1fc96062b125c
+timeCreated: 1518052741
+licenseType: Store
+ModelImporter:
+  serializedVersion: 22
+  fileIDToRecycleName:
+    100000: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_ChestEndEffector
+    100002: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_ChestOriginEffector
+    100004: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Head
+    100006: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_HeadEffector
+    100008: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Hips
+    100010: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_HipsEffector
+    100012: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftAnkleEffector
+    100014: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftArm
+    100016: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftElbowEffector
+    100018: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftFoot
+    100020: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftForeArm
+    100022: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHand
+    100024: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndex1
+    100026: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndex2
+    100028: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndex3
+    100030: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndex4
+    100032: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndexEffector
+    100034: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddle1
+    100036: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddle2
+    100038: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddle3
+    100040: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddle4
+    100042: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddleEffector
+    100044: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinky1
+    100046: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinky2
+    100048: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinky3
+    100050: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinky4
+    100052: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinkyEffector
+    100054: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRing1
+    100056: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRing2
+    100058: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRing3
+    100060: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRing4
+    100062: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRingEffector
+    100064: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHipEffector
+    100066: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftKneeEffector
+    100068: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftLeg
+    100070: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftShoulder
+    100072: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftShoulderEffector
+    100074: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftUpLeg
+    100076: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftWristEffector
+    100078: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Neck
+    100080: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+    100082: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightAnkleEffector
+    100084: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightArm
+    100086: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightElbowEffector
+    100088: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightFoot
+    100090: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightForeArm
+    100092: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHand
+    100094: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndex1
+    100096: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndex2
+    100098: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndex3
+    100100: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndex4
+    100102: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndexEffector
+    100104: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddle1
+    100106: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddle2
+    100108: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddle3
+    100110: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddle4
+    100112: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddleEffector
+    100114: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinky1
+    100116: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinky2
+    100118: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinky3
+    100120: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinky4
+    100122: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinkyEffector
+    100124: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRing1
+    100126: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRing2
+    100128: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRing3
+    100130: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRing4
+    100132: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRingEffector
+    100134: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHipEffector
+    100136: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightKneeEffector
+    100138: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightLeg
+    100140: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightShoulder
+    100142: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightShoulderEffector
+    100144: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightUpLeg
+    100146: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightWristEffector
+    100148: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Spine
+    100150: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Spine1
+    100152: ChainsawIdle1:ChainsawIdle:Character1_Head
+    100154: ChainsawIdle1:ChainsawIdle:Character1_Hips
+    100156: ChainsawIdle1:ChainsawIdle:Character1_LeftArm
+    100158: ChainsawIdle1:ChainsawIdle:Character1_LeftFoot
+    100160: ChainsawIdle1:ChainsawIdle:Character1_LeftForeArm
+    100162: ChainsawIdle1:ChainsawIdle:Character1_LeftHand
+    100164: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex1
+    100166: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex2
+    100168: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex3
+    100170: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex4
+    100172: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle1
+    100174: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle2
+    100176: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle3
+    100178: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle4
+    100180: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky1
+    100182: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky2
+    100184: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky3
+    100186: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky4
+    100188: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing1
+    100190: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing2
+    100192: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing3
+    100194: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing4
+    100196: ChainsawIdle1:ChainsawIdle:Character1_LeftLeg
+    100198: ChainsawIdle1:ChainsawIdle:Character1_LeftShoulder
+    100200: ChainsawIdle1:ChainsawIdle:Character1_LeftUpLeg
+    100202: ChainsawIdle1:ChainsawIdle:Character1_Neck
+    100204: ChainsawIdle1:ChainsawIdle:Character1_Reference
+    100206: ChainsawIdle1:ChainsawIdle:Character1_RightArm
+    100208: ChainsawIdle1:ChainsawIdle:Character1_RightFoot
+    100210: ChainsawIdle1:ChainsawIdle:Character1_RightForeArm
+    100212: ChainsawIdle1:ChainsawIdle:Character1_RightHand
+    100214: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex1
+    100216: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex2
+    100218: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex3
+    100220: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex4
+    100222: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle1
+    100224: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle2
+    100226: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle3
+    100228: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle4
+    100230: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky1
+    100232: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky2
+    100234: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky3
+    100236: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky4
+    100238: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing1
+    100240: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing2
+    100242: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing3
+    100244: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing4
+    100246: ChainsawIdle1:ChainsawIdle:Character1_RightLeg
+    100248: ChainsawIdle1:ChainsawIdle:Character1_RightShoulder
+    100250: ChainsawIdle1:ChainsawIdle:Character1_RightUpLeg
+    100252: ChainsawIdle1:ChainsawIdle:Character1_Spine
+    100254: ChainsawIdle1:ChainsawIdle:Character1_Spine1
+    100256: ChainsawIdle1:ChainsawIdle:K1
+    100258: ChainsawIdle1:ChainsawIdle:WeaponHolder
+    100260: //RootNode
+    400000: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_ChestEndEffector
+    400002: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_ChestOriginEffector
+    400004: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Head
+    400006: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_HeadEffector
+    400008: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Hips
+    400010: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_HipsEffector
+    400012: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftAnkleEffector
+    400014: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftArm
+    400016: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftElbowEffector
+    400018: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftFoot
+    400020: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftForeArm
+    400022: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHand
+    400024: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndex1
+    400026: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndex2
+    400028: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndex3
+    400030: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndex4
+    400032: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndexEffector
+    400034: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddle1
+    400036: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddle2
+    400038: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddle3
+    400040: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddle4
+    400042: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddleEffector
+    400044: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinky1
+    400046: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinky2
+    400048: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinky3
+    400050: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinky4
+    400052: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinkyEffector
+    400054: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRing1
+    400056: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRing2
+    400058: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRing3
+    400060: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRing4
+    400062: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRingEffector
+    400064: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHipEffector
+    400066: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftKneeEffector
+    400068: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftLeg
+    400070: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftShoulder
+    400072: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftShoulderEffector
+    400074: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftUpLeg
+    400076: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftWristEffector
+    400078: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Neck
+    400080: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+    400082: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightAnkleEffector
+    400084: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightArm
+    400086: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightElbowEffector
+    400088: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightFoot
+    400090: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightForeArm
+    400092: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHand
+    400094: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndex1
+    400096: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndex2
+    400098: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndex3
+    400100: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndex4
+    400102: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndexEffector
+    400104: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddle1
+    400106: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddle2
+    400108: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddle3
+    400110: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddle4
+    400112: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddleEffector
+    400114: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinky1
+    400116: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinky2
+    400118: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinky3
+    400120: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinky4
+    400122: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinkyEffector
+    400124: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRing1
+    400126: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRing2
+    400128: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRing3
+    400130: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRing4
+    400132: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRingEffector
+    400134: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHipEffector
+    400136: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightKneeEffector
+    400138: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightLeg
+    400140: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightShoulder
+    400142: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightShoulderEffector
+    400144: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightUpLeg
+    400146: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightWristEffector
+    400148: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Spine
+    400150: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Spine1
+    400152: ChainsawIdle1:ChainsawIdle:Character1_Head
+    400154: ChainsawIdle1:ChainsawIdle:Character1_Hips
+    400156: ChainsawIdle1:ChainsawIdle:Character1_LeftArm
+    400158: ChainsawIdle1:ChainsawIdle:Character1_LeftFoot
+    400160: ChainsawIdle1:ChainsawIdle:Character1_LeftForeArm
+    400162: ChainsawIdle1:ChainsawIdle:Character1_LeftHand
+    400164: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex1
+    400166: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex2
+    400168: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex3
+    400170: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex4
+    400172: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle1
+    400174: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle2
+    400176: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle3
+    400178: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle4
+    400180: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky1
+    400182: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky2
+    400184: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky3
+    400186: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky4
+    400188: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing1
+    400190: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing2
+    400192: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing3
+    400194: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing4
+    400196: ChainsawIdle1:ChainsawIdle:Character1_LeftLeg
+    400198: ChainsawIdle1:ChainsawIdle:Character1_LeftShoulder
+    400200: ChainsawIdle1:ChainsawIdle:Character1_LeftUpLeg
+    400202: ChainsawIdle1:ChainsawIdle:Character1_Neck
+    400204: ChainsawIdle1:ChainsawIdle:Character1_Reference
+    400206: ChainsawIdle1:ChainsawIdle:Character1_RightArm
+    400208: ChainsawIdle1:ChainsawIdle:Character1_RightFoot
+    400210: ChainsawIdle1:ChainsawIdle:Character1_RightForeArm
+    400212: ChainsawIdle1:ChainsawIdle:Character1_RightHand
+    400214: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex1
+    400216: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex2
+    400218: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex3
+    400220: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex4
+    400222: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle1
+    400224: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle2
+    400226: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle3
+    400228: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle4
+    400230: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky1
+    400232: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky2
+    400234: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky3
+    400236: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky4
+    400238: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing1
+    400240: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing2
+    400242: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing3
+    400244: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing4
+    400246: ChainsawIdle1:ChainsawIdle:Character1_RightLeg
+    400248: ChainsawIdle1:ChainsawIdle:Character1_RightShoulder
+    400250: ChainsawIdle1:ChainsawIdle:Character1_RightUpLeg
+    400252: ChainsawIdle1:ChainsawIdle:Character1_Spine
+    400254: ChainsawIdle1:ChainsawIdle:Character1_Spine1
+    400256: ChainsawIdle1:ChainsawIdle:K1
+    400258: ChainsawIdle1:ChainsawIdle:WeaponHolder
+    400260: //RootNode
+    4300000: ChainsawIdle1:ChainsawIdle:K1
+    7400000: Stun
+    9500000: //RootNode
+    13700000: ChainsawIdle1:ChainsawIdle:K1
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ChainsawIdle1_ChainsawIdle_Killer3_Material__3
+    second: {fileID: 2100000, guid: 1ca116d50ee3e304dbf6474d88398f8c, type: 2}
+  materials:
+    importMaterials: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: "\nClip 'Take 001' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'ChainsawIdle1:ChainsawIdle:Character1_RightLeg' has translation animation that will be discarded.\n\t'ChainsawIdle1:ChainsawIdle:Character1_Spine1' is inbetween humanoid transforms and has rotation animation that will be discarded.\n"
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: Stun
+      takeName: Take 001
+      firstFrame: 0
+      lastFrame: 40
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 1
+      heightFromFeet: 1
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    optimizeMeshForGPU: 1
+    keepQuads: 0
+    weldVertices: 1
+    preserveHierarchy: 0
+    indexFormat: 1
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+  importAnimation: 1
+  copyAvatar: 0
+  humanDescription:
+    serializedVersion: 2
+    human:
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_Hips
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftUpLeg
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightUpLeg
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftLeg
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightLeg
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftFoot
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightFoot
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_Spine
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_Neck
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_Head
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftShoulder
+      humanName: LeftShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightShoulder
+      humanName: RightShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftArm
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightArm
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftForeArm
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightForeArm
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftHand
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightHand
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex1
+      humanName: Left Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex2
+      humanName: Left Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex3
+      humanName: Left Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle1
+      humanName: Left Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle2
+      humanName: Left Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle3
+      humanName: Left Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing1
+      humanName: Left Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing2
+      humanName: Left Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing3
+      humanName: Left Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky1
+      humanName: Left Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky2
+      humanName: Left Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky3
+      humanName: Left Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex1
+      humanName: Right Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex2
+      humanName: Right Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex3
+      humanName: Right Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle1
+      humanName: Right Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle2
+      humanName: Right Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle3
+      humanName: Right Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing1
+      humanName: Right Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing2
+      humanName: Right Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing3
+      humanName: Right Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky1
+      humanName: Right Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky2
+      humanName: Right Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky3
+      humanName: Right Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: Stun(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      parentName: Stun(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_ChestEndEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 0.00050385477, y: 1.1960092, z: 0.049354102}
+      rotation: {x: 1.4163847e-16, y: 2.7415802e-32, z: -1.110223e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_ChestOriginEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 0.00050385523, y: 0.8809896, z: 0.08107516}
+      rotation: {x: 1.4163847e-16, y: 2.7415802e-32, z: -1.110223e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_HeadEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 0.06393299, y: 1.6886404, z: -0.032192744}
+      rotation: {x: -0.12685129, y: 0.0000000015921052, z: -0.071035706, w: 0.98937494}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Hips
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 0.00050386426, y: 0.69915795, z: 0.08107516}
+      rotation: {x: 1.4163847e-16, y: 2.7415802e-32, z: -1.110223e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftUpLeg
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Hips
+      position: {x: -0.2298277, y: -0.0925576, z: 0.004723911}
+      rotation: {x: -2.2313965e-15, y: 1.01481323e-16, z: 1.2490009e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftLeg
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftUpLeg
+      position: {x: -0.02505352, y: -0.2635599, z: 0.03358303}
+      rotation: {x: -2.5326963e-16, y: -1.1088295e-16, z: -5.5607705e-18, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftFoot
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftLeg
+      position: {x: -0, y: -0.36003903, z: -0.018055925}
+      rotation: {x: 3.469142e-32, y: -0, z: -1.2246469e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightUpLeg
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Hips
+      position: {x: 0.22982769, y: -0.0925576, z: 0.004723911}
+      rotation: {x: -1.5514933e-16, y: -1.3877788e-17, z: -2.1531295e-33, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightLeg
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightUpLeg
+      position: {x: 0.02505352, y: -0.2635599, z: 0.03358303}
+      rotation: {x: -2.5326963e-16, y: -1.1088295e-16, z: -5.5607705e-18, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightFoot
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightLeg
+      position: {x: -3.5527136e-17, y: -0.36003903, z: -0.018055925}
+      rotation: {x: 3.469142e-32, y: -0, z: -1.2246469e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Spine
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Hips
+      position: {x: -0, y: 0.18183166, z: 0}
+      rotation: {x: 1.4163847e-16, y: 2.7415802e-32, z: -1.110223e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Spine1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Spine
+      position: {x: -6.938894e-20, y: 0.18773666, z: 0}
+      rotation: {x: 1.4163847e-16, y: 2.7415802e-32, z: -1.110223e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftShoulder
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Spine1
+      position: {x: -0.23866832, y: 0.12728286, z: -0.031721044}
+      rotation: {x: 0, y: 0, z: 2.6258021e-20, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftArm
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftShoulder
+      position: {x: -0.1070725, y: 0.000001373291, z: 0}
+      rotation: {x: 0.107540905, y: -0.15715912, z: 0.42128575, w: 0.8867098}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftForeArm
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftArm
+      position: {x: -0.19058074, y: -0.0022502136, z: 0.0073054694}
+      rotation: {x: -0.0013938284, y: 0.29036692, z: -0.004592047, w: 0.95690334}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHand
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftForeArm
+      position: {x: -0.34216842, y: -0.011356354, z: 0}
+      rotation: {x: 0.007611411, y: -0.0002533722, z: 0.000000079915374, w: 0.99997103}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndex1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHand
+      position: {x: -0.046895217, y: -0.07478111, z: 0.11692797}
+      rotation: {x: 0.32453212, y: -0.001544172, z: -0.38581, w: 0.86361283}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndex2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndex1
+      position: {x: -0.041871183, y: 0.00018562317, z: 0.057587795}
+      rotation: {x: 0.61295587, y: 0.000002292271, z: 0.4134808, w: 0.67328954}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndex3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndex2
+      position: {x: -0.038007125, y: -0.00000015258789, z: 0.05634283}
+      rotation: {x: 0.33219242, y: 0.02078564, z: 0.26726317, w: 0.90431553}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndex4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndex3
+      position: {x: -0.012245941, y: -0.000000076293944, z: 0.015280762}
+      rotation: {x: 6.1624707e-16, y: -0.000000011507824, z: 0.000000039501106, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddle1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHand
+      position: {x: -0.21011871, y: -0.017414017, z: 0.08476787}
+      rotation: {x: 0.076956436, y: 0.0022264824, z: 0.5972097, w: 0.7983817}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddle2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddle1
+      position: {x: -0.08279739, y: 0.00067359925, z: 0.0098173525}
+      rotation: {x: 0.08838948, y: -0.00053441466, z: 0.57367164, w: 0.8143021}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddle3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddle2
+      position: {x: -0.07431259, y: 0.00044921873, z: 0.011450243}
+      rotation: {x: 0.039854717, y: 0.00009673807, z: 0.2600903, w: 0.9647615}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddle4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddle3
+      position: {x: -0.019794159, y: 0, z: 0.0032323455}
+      rotation: {x: 6.0431896e-17, y: 0.000000014204482, z: 5.1363936e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinky1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHand
+      position: {x: -0.20898917, y: -0.003764038, z: -0.07816385}
+      rotation: {x: -0.009440965, y: 0.103703044, z: 0.59160745, w: 0.7994731}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinky2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinky1
+      position: {x: -0.06707756, y: 0.0027410125, z: -0.014269776}
+      rotation: {x: -0.10395958, y: 0.004281363, z: 0.57045037, w: 0.81471497}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinky3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinky2
+      position: {x: -0.08645416, y: 0.0035604094, z: -0.015782231}
+      rotation: {x: -0.049986806, y: -0.005609609, z: 0.29076442, w: 0.9554716}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinky4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinky3
+      position: {x: -0.016464157, y: 0.0003553009, z: -0.0025621317}
+      rotation: {x: -7.068998e-17, y: -4.718448e-16, z: -1.7097868e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRing1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHand
+      position: {x: -0.2142289, y: 0.004522934, z: 0.010617018}
+      rotation: {x: 0.031140137, y: 0.064677164, z: 0.48279655, w: 0.8727856}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRing2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRing1
+      position: {x: -0.08422249, y: 0.003341217, z: -0.00003320217}
+      rotation: {x: 0.022899417, y: -0.0014369026, z: 0.6816511, w: 0.7313175}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRing3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRing2
+      position: {x: -0.088637844, y: 0.005561981, z: 0.002989421}
+      rotation: {x: 0.0031407475, y: 0.022334175, z: 0.31693473, w: 0.9481792}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRing4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRing3
+      position: {x: -0.01923355, y: 0, z: -0.000000009536743}
+      rotation: {x: 6.123234e-17, y: 1.2246466e-16, z: 6.123237e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Neck
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Spine1
+      position: {x: -0, y: 0.18773673, z: 0}
+      rotation: {x: -0.12685129, y: 9.746262e-10, z: -0.0710357, w: 0.98937494}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Head
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Neck
+      position: {x: -0, y: 0.45125136, z: 0}
+      rotation: {x: 1.4163847e-16, y: 2.7415802e-32, z: -1.110223e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightShoulder
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Spine1
+      position: {x: 0.23866831, y: 0.12728286, z: -0.031721044}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightArm
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightShoulder
+      position: {x: 0.107072525, y: 0.000001373291, z: 0}
+      rotation: {x: 0.107540905, y: 0.15715912, z: -0.42128575, w: 0.8867098}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightForeArm
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightArm
+      position: {x: 0.19058074, y: -0.0022502136, z: 0.0073054694}
+      rotation: {x: -0.0013938296, y: -0.29036692, z: 0.0045920475, w: 0.95690334}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHand
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightForeArm
+      position: {x: 0.3421684, y: -0.011356354, z: 0}
+      rotation: {x: -0.007611411, y: 0.0002533722, z: 0.000000079915374, w: 0.99997103}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndex1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHand
+      position: {x: 0.04689529, y: -0.07478111, z: 0.11692797}
+      rotation: {x: 0.33640745, y: 0.19198452, z: -0.083671816, w: 0.91813457}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndex2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndex1
+      position: {x: 0.041871108, y: 0.00018562317, z: 0.057587795}
+      rotation: {x: 0.47643098, y: -0.0000016289114, z: -0.32138646, w: 0.8183668}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndex3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndex2
+      position: {x: 0.0380072, y: -0.00000015258789, z: 0.05634283}
+      rotation: {x: 0.19476968, y: -0.01809453, z: -0.15402845, w: 0.9685105}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndex4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndex3
+      position: {x: 0.012245865, y: -0.000000076293944, z: 0.015280762}
+      rotation: {x: -0.00000018901967, y: 0.00000020925249, z: 0.00000015147964, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddle1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHand
+      position: {x: 0.21011871, y: -0.017414017, z: 0.08476787}
+      rotation: {x: -0.019482192, y: 0.038984742, z: -0.6182418, w: 0.7847788}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddle2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddle1
+      position: {x: 0.08279739, y: 0.00067359925, z: 0.0098173525}
+      rotation: {x: 0.10194379, y: 0.00061624625, z: -0.6616435, w: 0.74285597}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddle3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddle2
+      position: {x: 0.07431259, y: 0.00044921873, z: 0.011450243}
+      rotation: {x: 0.051869415, y: -0.01123719, z: -0.32126176, w: 0.9455021}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddle4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddle3
+      position: {x: 0.019794159, y: 0, z: 0.0032323455}
+      rotation: {x: -5.5614053e-15, y: 0.000000047458546, z: 0.00000011718449, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinky1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHand
+      position: {x: 0.20898917, y: -0.003764038, z: -0.07816385}
+      rotation: {x: -0.07927531, y: 0.046727125, z: -0.5992079, w: 0.7952873}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinky2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinky1
+      position: {x: 0.06707764, y: 0.0027410125, z: -0.014269776}
+      rotation: {x: -0.12107496, y: -0.004986362, z: -0.66436464, w: 0.7375199}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinky3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinky2
+      position: {x: 0.086454086, y: 0.0035604094, z: -0.015782231}
+      rotation: {x: -0.056405958, y: -0.011530944, z: -0.36181915, w: 0.93046886}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinky4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinky3
+      position: {x: 0.016464157, y: 0.0003553009, z: -0.0025621317}
+      rotation: {x: -0.00000003654012, y: -0.000000050882434, z: 0.00000007153889, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRing1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHand
+      position: {x: 0.21422897, y: 0.004522934, z: 0.010617018}
+      rotation: {x: -0.09613416, y: -0.0034024317, z: -0.49287376, w: 0.8647671}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRing2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRing1
+      position: {x: 0.08422241, y: 0.003341217, z: -0.00003320217}
+      rotation: {x: 0.026035493, y: 0.0016337621, z: -0.7750065, w: 0.6314147}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRing3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRing2
+      position: {x: 0.088637844, y: 0.005561981, z: 0.002989421}
+      rotation: {x: -0.0002895597, y: -0.021104025, z: -0.40717772, w: 0.9131051}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRing4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRing3
+      position: {x: 0.01923355, y: 0, z: -0.000000009536743}
+      rotation: {x: 0.000000049324832, y: 0.00000006587936, z: -0.000000012028202, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_HipsEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 0.00050385477, y: 0.60660034, z: 0.085799076}
+      rotation: {x: 1.4163847e-16, y: 2.7415802e-32, z: -1.110223e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftAnkleEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: -0.25437737, y: -0.016998557, z: 0.10132632}
+      rotation: {x: 3.469142e-32, y: -0, z: -1.2246469e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftElbowEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 0.45937854, y: 1.0563062, z: -0.014387593}
+      rotation: {x: -0.019935425, y: 0.106991775, z: 0.43006524, w: 0.8962138}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandIndexEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: -1.0030308, y: 1.0671978, z: 0.18553728}
+      rotation: {x: 0.76126456, y: -0.48733014, z: 0.3585523, w: 0.23329353}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandMiddleEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: -1.0274857, y: 1.0400822, z: 0.15305114}
+      rotation: {x: 0.16346021, y: 0.013636105, z: 0.98568237, w: 0.03905302}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandPinkyEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: -1.0289956, y: 1.0578394, z: -0.014002997}
+      rotation: {x: -0.0145837385, y: -0.007822519, z: 0.999637, w: 0.021261694}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHandRingEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: -1.0518982, y: 1.0609071, z: 0.08259528}
+      rotation: {x: 0.093288206, y: 0.016603392, z: 0.99546236, w: -0.008736596}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftHipEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: -0.22932383, y: 0.60660034, z: 0.085799076}
+      rotation: {x: -2.2313965e-15, y: 1.01481323e-16, z: 1.2490009e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftKneeEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: -0.25437737, y: 0.3430404, z: 0.119382225}
+      rotation: {x: -2.5326963e-16, y: -1.1088295e-16, z: -5.5607705e-18, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftShoulderEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 0.3462447, y: 1.1960105, z: 0.049354117}
+      rotation: {x: 0.107540905, y: -0.15715912, z: 0.42128575, w: 0.8867098}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_LeftWristEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 0.6583383, y: 0.7868553, z: 0.05645964}
+      rotation: {x: 0.026647333, y: 0.10348819, z: -0.43087205, w: 0.89606327}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightAnkleEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 0.25538492, y: -0.016998328, z: 0.10132827}
+      rotation: {x: 3.469142e-32, y: -0, z: -1.2246469e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightElbowEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 0.45937854, y: 1.0563062, z: -0.014387593}
+      rotation: {x: -0.019935425, y: -0.106991775, z: -0.43006524, w: 0.8962138}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandIndexEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 0.9691522, y: 0.9953889, z: 0.17152333}
+      rotation: {x: 0.70829034, y: 0.2125307, z: -0.5699451, w: 0.3582152}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandMiddleEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 1.0162799, y: 1.0654777, z: 0.1741393}
+      rotation: {x: -0.06986333, y: 0.08168957, z: 0.98228645, w: 0.15349032}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandPinkyEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 1.0146792, y: 1.0853974, z: 0.003165124}
+      rotation: {x: 0.19662315, y: -0.033960257, z: 0.96093124, w: 0.19182606}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHandRingEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 1.0394577, y: 1.0931416, z: 0.10674306}
+      rotation: {x: -0.0019826533, y: 0.09361519, z: 0.96338, w: 0.2512594}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightHipEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 0.23033156, y: 0.60660034, z: 0.085799076}
+      rotation: {x: -1.5514933e-16, y: -1.3877788e-17, z: -2.1531295e-33, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightKneeEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 0.2553849, y: 0.34304067, z: 0.11938425}
+      rotation: {x: -2.5326963e-16, y: -1.1088295e-16, z: -5.5607705e-18, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightShoulderEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 0.3462447, y: 1.1960105, z: 0.049354117}
+      rotation: {x: 0.107540905, y: 0.15715912, z: -0.42128575, w: 0.8867098}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_RightWristEffector
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Ctrl_Reference
+      position: {x: 0.6583383, y: 0.7868553, z: 0.05645964}
+      rotation: {x: -0.026647333, y: -0.10348819, z: -0.43087205, w: 0.89606327}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Reference
+      parentName: Stun(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Hips
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Reference
+      position: {x: 0.00050386426, y: 0.79722434, z: 0.08107516}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftUpLeg
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Hips
+      position: {x: -0.2298277, y: -0.0925576, z: 0.004723911}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftLeg
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftUpLeg
+      position: {x: -0.02505352, y: -0.26355958, z: 0.033585608}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftFoot
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftLeg
+      position: {x: 3.5527136e-17, y: -0.36003903, z: -0.018055992}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightUpLeg
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Hips
+      position: {x: 0.22982769, y: -0.0925576, z: 0.004723911}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightLeg
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightUpLeg
+      position: {x: 0.025053443, y: -0.26356015, z: 0.033581316}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightFoot
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightLeg
+      position: {x: -0.000000095367426, y: -0.36003903, z: -0.018055907}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Spine
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Hips
+      position: {x: -0, y: 0.18183166, z: 0}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Spine1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Spine
+      position: {x: -0, y: 0.18773666, z: 0}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftShoulder
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Spine1
+      position: {x: -0.23866832, y: 0.12728286, z: -0.031721044}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftArm
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftShoulder
+      position: {x: -0.1070725, y: 0.000001373291, z: 0}
+      rotation: {x: 0.0000000029100846, y: 0.000000023283102, z: 0.000012834789, w: 1}
+      scale: {x: 1.0000002, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftForeArm
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftArm
+      position: {x: -0.19058098, y: -0.0022451095, z: 0.007305802}
+      rotation: {x: -0.000000005820766, y: -0.000000046566132, z: -0.00013474784, w: 1}
+      scale: {x: 0.9999999, y: 1, z: 1.0000001}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHand
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftForeArm
+      position: {x: -0.34216586, y: -0.011439947, z: 0.00000008761961}
+      rotation: {x: 0.0000000029253204, y: 0.000000023281194, z: 0.0006416013, w: 0.9999998}
+      scale: {x: 1, y: 0.9999999, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHand
+      position: {x: -0.04697288, y: -0.074732356, z: 0.116927944}
+      rotation: {x: 0.024611022, y: -0.20522869, z: 0.016649568, w: 0.97826296}
+      scale: {x: 0.9999998, y: 1.0000004, z: 1.0000001}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex1
+      position: {x: -0.041871518, y: 0.00007606233, z: 0.05758778}
+      rotation: {x: 0.000121023055, y: -0.03489929, z: 0.003457587, w: 0.9993849}
+      scale: {x: 1.0000004, y: 1.0000004, z: 1.0000007}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex2
+      position: {x: -0.033983935, y: 0.00016334413, z: 0.058856826}
+      rotation: {x: 0.00088942295, y: 0.3255656, z: -0.004430398, w: 0.94550866}
+      scale: {x: 0.99999976, y: 0.9999997, z: 0.9999995}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandIndex3
+      position: {x: -0.018697096, y: -0.000066629225, z: 0.0058205277}
+      rotation: {x: -0.002287039, y: 0.9876818, z: -0.0030240852, w: -0.15643013}
+      scale: {x: 1.0000005, y: 1.0000008, z: 1.0000008}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHand
+      position: {x: -0.2101367, y: -0.017195629, z: 0.08476787}
+      rotation: {x: 0.002533288, y: 0.05601181, z: 0.016069667, w: 0.9982975}
+      scale: {x: 1.0000001, y: 1.0000007, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle1
+      position: {x: -0.08279887, y: 0.00045680924, z: 0.009817368}
+      rotation: {x: 0.00000020392801, y: -0.00006220894, z: 0.003464897, w: 0.999994}
+      scale: {x: 1.0000005, y: 0.99999994, z: 1.0000002}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle2
+      position: {x: -0.0743085, y: 0.0007696524, z: 0.011459484}
+      rotation: {x: 0.000001594814, y: 0.00059085066, z: -0.004581376, w: 0.9999894}
+      scale: {x: 1.0000008, y: 1.000001, z: 1.0000001}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandMiddle3
+      position: {x: -0.019797366, y: -0.00009602624, z: 0.0032114205}
+      rotation: {x: 0.0000046522973, y: -0.0025187768, z: 0.004311886, w: 0.9999876}
+      scale: {x: 1.0000005, y: 1.0000008, z: 0.99999994}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHand
+      position: {x: -0.21422407, y: 0.004745576, z: 0.01061703}
+      rotation: {x: 0.0045565916, y: 0.11755235, z: 0.033858176, w: 0.9924789}
+      scale: {x: 1.0000001, y: 1.0000006, z: 1.0000001}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing1
+      position: {x: -0.08423094, y: 0.0031207406, z: -0.000033201937}
+      rotation: {x: 0.00000022128194, y: -0.00006217128, z: 0.003464946, w: 0.999994}
+      scale: {x: 1.0000001, y: 0.9999998, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing2
+      position: {x: -0.08861265, y: 0.005944144, z: 0.0030004303}
+      rotation: {x: 0.0000016217987, y: 0.0005908042, z: -0.004581408, w: 0.9999894}
+      scale: {x: 1.0000005, y: 1.0000004, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandRing3
+      position: {x: -0.019233316, y: -0.00009330841, z: -0.000020349955}
+      rotation: {x: 0.0000046376977, y: -0.0025188343, z: 0.0043118917, w: 0.9999876}
+      scale: {x: 0.9999998, y: 0.9999998, z: 0.99999994}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHand
+      position: {x: -0.20899297, y: -0.0035467765, z: -0.07816388}
+      rotation: {x: -0.00059271936, y: 0.2237731, z: 0.043158513, w: 0.9736851}
+      scale: {x: 1.0000001, y: 1.0000008, z: 1.0000001}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky1
+      position: {x: -0.06708453, y: 0.002565336, z: -0.014269766}
+      rotation: {x: 0.0000000058612244, y: 2.0245583e-11, z: 0.0034782616, w: 0.99999404}
+      scale: {x: 1.0000014, y: 1.0000007, z: 1.0000001}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky2
+      position: {x: -0.08643785, y: 0.003935444, z: -0.015782245}
+      rotation: {x: -0.0000000029651583, y: -4.1107104e-11, z: -0.0047078826, w: 0.999989}
+      scale: {x: 1.0000012, y: 1.0000014, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_LeftHandPinky3
+      position: {x: -0.016465759, y: 0.00027171886, z: -0.0025621296}
+      rotation: {x: -0.0000000029103493, y: 0.000000011655518, z: 0.0048512314, w: 0.9999883}
+      scale: {x: 1.0000012, y: 1.0000012, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightShoulder
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Spine1
+      position: {x: 0.23866831, y: 0.12728286, z: -0.031721044}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightArm
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightShoulder
+      position: {x: 0.107072525, y: 0.000001373291, z: 0}
+      rotation: {x: 0.0000000029094402, y: -0.000000023283182, z: -0.000040445593, w: 1}
+      scale: {x: 1, y: 1, z: 0.9999999}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightForeArm
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightArm
+      position: {x: 0.19058107, y: -0.0022345043, z: 0.007306001}
+      rotation: {x: -0.0000000029054357, y: 0.00000003492583, z: 0.00042483266, w: 0.99999994}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHand
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightForeArm
+      position: {x: 0.34215987, y: -0.011619438, z: -0.00000009216641}
+      rotation: {x: -0.000000004318463, y: 8.835599e-12, z: -0.0020231556, w: 0.99999803}
+      scale: {x: 1.0000002, y: 1, z: 0.9999999}
+    - name: ChainsawIdle1:ChainsawIdle:WeaponHolder
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHand
+      position: {x: 0.13903877, y: -0.08661665, z: -0.048006915}
+      rotation: {x: -0.19533932, y: 0.03106272, z: -0.8183318, w: 0.5396395}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHand
+      position: {x: 0.047140174, y: -0.07462702, z: 0.116927974}
+      rotation: {x: 0.024959331, y: 0.20518743, z: -0.012796983, w: 0.97832066}
+      scale: {x: 1, y: 0.99999994, z: 1.0000002}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex1
+      position: {x: 0.04187119, y: -0.0001599661, z: 0.05758781}
+      rotation: {x: -0.00038124272, y: -0.03489854, z: -0.010918142, w: 0.9993312}
+      scale: {x: 0.9999998, y: 1, z: 1.0000001}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex2
+      position: {x: 0.0418415, y: 0.0005165627, z: 0.053554527}
+      rotation: {x: -0.0028070747, y: 0.32555252, z: 0.014122337, w: 0.9454144}
+      scale: {x: 1.0000002, y: 1.0000007, z: 1.0000007}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHandIndex3
+      position: {x: 0.0016058646, y: -0.00015665015, z: 0.019515615}
+      rotation: {x: 0.007202971, y: 0.9876263, z: 0.010000505, w: -0.15634072}
+      scale: {x: 1.0000011, y: 1.0000006, z: 1.0000008}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHand
+      position: {x: 0.21017462, y: -0.016725296, z: 0.08476789}
+      rotation: {x: 0.0024380798, y: -0.056016263, z: -0.012138829, w: 0.9983531}
+      scale: {x: 1, y: 1.0000005, z: 1.0000001}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle1
+      position: {x: 0.082800195, y: -0.0000098377695, z: 0.009817353}
+      rotation: {x: -0.00038128634, y: -0.03489854, z: -0.010918179, w: 0.9993312}
+      scale: {x: 1.0000019, y: 1.0000012, z: 1.0000001}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle2
+      position: {x: 0.07491737, y: 0.0014594331, z: 0.006239302}
+      rotation: {x: -0.0028070617, y: 0.32555252, z: 0.01412236, w: 0.9454143}
+      scale: {x: 1.0000001, y: 1.0000005, z: 1.0000002}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHandMiddle3
+      position: {x: 0.01460028, y: -0.00029355765, z: 0.013747826}
+      rotation: {x: 0.0072029773, y: 0.9876263, z: 0.010000477, w: -0.15634058}
+      scale: {x: 1.0000007, y: 0.9999997, z: 0.9999997}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHand
+      position: {x: 0.21421304, y: 0.0052250223, z: 0.010617023}
+      rotation: {x: 0.0043566935, y: -0.117559835, z: -0.0299496, w: 0.99260455}
+      scale: {x: 1.0000005, y: 1.0000007, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing1
+      position: {x: 0.08424712, y: 0.0026458325, z: -0.000033207678}
+      rotation: {x: -0.00038127648, y: -0.034898516, z: -0.010918136, w: 0.9993312}
+      scale: {x: 1.000001, y: 1.0000008, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing2
+      position: {x: 0.08854682, y: 0.006766514, z: -0.0031952776}
+      rotation: {x: -0.0028070582, y: 0.32555258, z: 0.014122299, w: 0.9454143}
+      scale: {x: 1, y: 1.0000004, z: 1}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHandRing3
+      position: {x: 0.015943125, y: -0.00029123, z: 0.0107546365}
+      rotation: {x: 0.0072029657, y: 0.9876263, z: 0.010000497, w: -0.15634055}
+      scale: {x: 1.0000007, y: 0.99999964, z: 0.99999964}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky1
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHand
+      position: {x: 0.2090004, y: -0.003079103, z: -0.07816385}
+      rotation: {x: -0.0009728995, y: -0.22377174, z: -0.039324272, w: 0.97384745}
+      scale: {x: 1.0000006, y: 1.000001, z: 0.9999999}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky2
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky1
+      position: {x: 0.06709797, y: 0.002187249, z: -0.014269784}
+      rotation: {x: -0.00038165177, y: -0.034898553, z: -0.010896455, w: 0.9993314}
+      scale: {x: 1.000001, y: 1.0000006, z: 1.0000001}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky3
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky2
+      position: {x: 0.08508644, y: 0.004731722, z: -0.021770779}
+      rotation: {x: -0.0028035291, y: 0.32555285, z: 0.013920291, w: 0.94541717}
+      scale: {x: 1.0000002, y: 1.0000001, z: 0.99999976}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky4
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_RightHandPinky3
+      position: {x: 0.015085056, y: 0.00010720925, z: 0.00708446}
+      rotation: {x: 0.007213666, y: 0.98763096, z: 0.009387658, w: -0.15634875}
+      scale: {x: 1.0000011, y: 1.0000005, z: 1.0000004}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Neck
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Spine1
+      position: {x: -0, y: 0.18773673, z: 0}
+      rotation: {x: -0.000000023283068, y: -0.000000005820767, z: 0.000000012551029, w: 1}
+      scale: {x: 0.9999999, y: 1, z: 0.9999999}
+    - name: ChainsawIdle1:ChainsawIdle:Character1_Head
+      parentName: ChainsawIdle1:ChainsawIdle:Character1_Neck
+      position: {x: 0.00000010253864, y: 0.45125178, z: -0.00000012598524}
+      rotation: {x: -0, y: -0, z: -1.3552531e-16, w: 1}
+      scale: {x: 0.9999999, y: 1, z: 0.9999999}
+    - name: ChainsawIdle1:ChainsawIdle:K1
+      parentName: Stun(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    rootMotionBoneName: 
+    rootMotionBoneRotation: {x: 0, y: 0, z: 0, w: 1}
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 3
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 12353
+  packageName: Toon Killers & Survivors
+  packageVersion: 1.0
+  assetPath: Assets/Toon Killers & Survivors/Anims/Stun.fbx
+  uploadId: 230361
