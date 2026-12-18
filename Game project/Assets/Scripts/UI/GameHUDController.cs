@@ -15,6 +15,14 @@ public class GameHUDController : MonoBehaviour
     [Header("Inventory")]
     [SerializeField] private Image[] slotBackgrounds = new Image[6];
     [SerializeField] private TMP_Text[] slotTexts = new TMP_Text[6];
+    [SerializeField] private Image[] slotIcons = new Image[6];
+
+    [Header("Item Icons (Optional Sprites)")]
+    [SerializeField] private Sprite flashlightIcon;
+    [SerializeField] private Sprite batteryIcon;
+    [SerializeField] private Sprite keyClueIcon;
+    [SerializeField] private Sprite decoyClueIcon;
+    [SerializeField] private Sprite emptySlotIcon;
 
     [Header("Interaction")]
     [SerializeField] private GameObject interactionPanel;
@@ -99,15 +107,17 @@ public class GameHUDController : MonoBehaviour
 
     private void Update()
     {
+        if (Input.GetKeyDown(KeyCode.M))
+        {
+            ReturnToMainMenu();
+            return;
+        }
+
         if (GameSessionState.CurrentState == GameState.GameOver)
         {
             if (Input.GetKeyDown(KeyCode.R))
             {
                 RetryLevel();
-            }
-            else if (Input.GetKeyDown(KeyCode.M))
-            {
-                ReturnToMainMenu();
             }
             return;
         }
@@ -115,12 +125,6 @@ public class GameHUDController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Escape) && GameSessionState.CurrentState != GameState.LevelComplete)
         {
             TogglePause();
-        }
-
-        if (GameSessionState.CurrentState == GameState.Paused && Input.GetKeyDown(KeyCode.M))
-        {
-            ReturnToMainMenu();
-            return;
         }
 
         if (GameSessionState.IsGameplayActive && Input.GetKeyDown(KeyCode.Tab))
@@ -143,7 +147,8 @@ public class GameHUDController : MonoBehaviour
     public void RetryLevel()
     {
         string currentScene = SceneManager.GetActiveScene().name;
-        GameSessionState.PrepareForSceneLoad(currentScene.StartsWith("Level"));
+        bool lockCursor = !currentScene.StartsWith("Test_");
+        GameSessionState.PrepareForSceneLoad(lockCursor);
         SceneManager.LoadScene(currentScene);
     }
 
@@ -227,6 +232,7 @@ public class GameHUDController : MonoBehaviour
                 }
 
                 SetInventorySlot(i, label);
+                UpdateSlotIcon(i, slot.Type, true);
 
                 if (slot.Type == ItemType.KeyClue || slot.Type == ItemType.DecoyClue)
                 {
@@ -238,6 +244,7 @@ public class GameHUDController : MonoBehaviour
             else
             {
                 SetInventorySlot(i, "Empty");
+                UpdateSlotIcon(i, ItemType.Battery, false);
             }
         }
 
@@ -246,6 +253,26 @@ public class GameHUDController : MonoBehaviour
             evidenceSummary = "No clues collected yet.";
         }
         SetEvidenceList(evidenceSummary);
+    }
+
+    private void UpdateSlotIcon(int index, ItemType type, bool occupied)
+    {
+        if (slotIcons == null || index < 0 || index >= slotIcons.Length || slotIcons[index] == null)
+        {
+            return;
+        }
+
+        Sprite targetSprite = emptySlotIcon;
+        if (occupied)
+        {
+            if (type == ItemType.Flashlight) targetSprite = flashlightIcon;
+            else if (type == ItemType.Battery) targetSprite = batteryIcon;
+            else if (type == ItemType.KeyClue) targetSprite = keyClueIcon;
+            else if (type == ItemType.DecoyClue) targetSprite = decoyClueIcon;
+        }
+
+        slotIcons[index].sprite = targetSprite;
+        slotIcons[index].enabled = targetSprite != null;
     }
 
     private void HandleBlackoutStarted()

@@ -23,7 +23,7 @@ public class MainMenuController : MonoBehaviour
 
         if (Application.CanStreamedLevelBeLoaded(fallbackIntegrationSceneName))
         {
-            GameSessionState.PrepareForSceneLoad(false);
+            GameSessionState.PrepareForSceneLoad(true);
             SceneManager.LoadScene(fallbackIntegrationSceneName);
             return;
         }

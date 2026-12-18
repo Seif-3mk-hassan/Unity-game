@@ -8,7 +8,8 @@ namespace LastLight.Core
     {
         Battery,
         KeyClue,
-        DecoyClue
+        DecoyClue,
+        Flashlight
     }
 
     public enum GameState
