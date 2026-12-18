@@ -231,8 +231,16 @@ public class GameHUDController : MonoBehaviour
                     label = slot.Type.ToString();
                 }
 
-                SetInventorySlot(i, label);
                 UpdateSlotIcon(i, slot.Type, true);
+                bool hasIcon = slotIcons != null && i < slotIcons.Length && slotIcons[i] != null && slotIcons[i].enabled;
+                if (hasIcon && slotTexts[i] != null)
+                {
+                    slotTexts[i].text = (i + 1) + "\n\n";
+                }
+                else
+                {
+                    SetInventorySlot(i, label);
+                }
 
                 if (slot.Type == ItemType.KeyClue || slot.Type == ItemType.DecoyClue)
                 {
@@ -243,8 +251,8 @@ public class GameHUDController : MonoBehaviour
             }
             else
             {
-                SetInventorySlot(i, "Empty");
                 UpdateSlotIcon(i, ItemType.Battery, false);
+                SetInventorySlot(i, "Empty");
             }
         }
 
