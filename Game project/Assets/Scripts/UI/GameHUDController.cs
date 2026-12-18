@@ -195,7 +195,7 @@ public class GameHUDController : MonoBehaviour
 
         if (GameServices.Clock.IsBlackout)
         {
-            SetTimerDisplay("BLACKOUT! Press F");
+            SetTimerDisplay("BLACKOUT! Find Power Box");
         }
         else
         {
@@ -285,7 +285,7 @@ public class GameHUDController : MonoBehaviour
 
     private void HandleBlackoutStarted()
     {
-        HandleFeedbackEvent("BLACKOUT! Press F to use a Battery");
+        HandleFeedbackEvent("BLACKOUT! Find a Power Box to insert a Battery");
     }
 
     private void HandleLightsRestored()

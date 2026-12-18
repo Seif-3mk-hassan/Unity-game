@@ -5,7 +5,7 @@ using UnityEngine;
 namespace LastLight.Inventory
 {
     // Minecraft-style 1-6 + Mouse ScrollWheel hotbar implementing IInventoryService,
-    // equipping the held Flashlight (3D model + SpotLight) or item in hand.
+    // equipping the held Flashlight (3D model + SpotLight) or item in hand with click SFX.
     public class HotbarInventory : MonoBehaviour, IInventoryService
     {
         [Header("Held Item Visuals (Children of Main Camera / HandSocket)")]
@@ -14,12 +14,17 @@ namespace LastLight.Inventory
         [SerializeField] private GameObject handBatteryObject;
         [SerializeField] private GameObject handClueObject;
 
+        [Header("Audio (Click on Slot Switch / Flashlight Toggle)")]
+        [SerializeField] private AudioSource clickAudio;
+        [SerializeField] private AudioClip clickClip;
+
         [Header("Level Starting Items")]
         [SerializeField] private bool startWithFlashlightInSlot1 = true;
         [SerializeField] private bool startWithBatteryInSlot2 = true;
 
         private readonly InventorySlotData[] slots = new InventorySlotData[6];
         private int selectedIndex = 0;
+        private bool isFlashlightOn = true;
 
         public IReadOnlyList<InventorySlotData> Slots
         {
@@ -78,6 +83,11 @@ namespace LastLight.Inventory
                 GameServices.Inventory = this;
             }
 
+            if (clickAudio != null && clickClip != null)
+            {
+                clickAudio.clip = clickClip;
+            }
+
             InitStartingSlots();
         }
 
@@ -103,6 +113,7 @@ namespace LastLight.Inventory
             }
 
             HandleHotbarSelection();
+            HandleFlashlightToggle();
         }
 
         void InitStartingSlots()
@@ -120,7 +131,7 @@ namespace LastLight.Inventory
                     Type = ItemType.Flashlight,
                     ItemId = "flashlight",
                     DisplayTitle = "Flashlight",
-                    ClueDetailText = "Standard detective flashlight."
+                    ClueDetailText = "Detective flashlight (Left Click to toggle)."
                 };
             }
 
@@ -132,11 +143,12 @@ namespace LastLight.Inventory
                     Type = ItemType.Battery,
                     ItemId = "battery_start",
                     DisplayTitle = "Battery",
-                    ClueDetailText = "Press F during blackout to restore room lights."
+                    ClueDetailText = "Insert at a Power Box (F or E) during blackout."
                 };
             }
 
             selectedIndex = 0;
+            isFlashlightOn = true;
         }
 
         void HandleHotbarSelection()
@@ -166,6 +178,22 @@ namespace LastLight.Inventory
             }
         }
 
+        void HandleFlashlightToggle()
+        {
+            InventorySlotData current = slots[selectedIndex];
+            if (!current.IsOccupied || current.Type != ItemType.Flashlight)
+            {
+                return;
+            }
+
+            if (Input.GetMouseButtonDown(0))
+            {
+                isFlashlightOn = !isFlashlightOn;
+                UpdateHeldItemVisuals();
+                PlayClick();
+            }
+        }
+
         public void SelectSlot(int index)
         {
             if (index < 0 || index >= slots.Length)
@@ -175,7 +203,26 @@ namespace LastLight.Inventory
 
             selectedIndex = index;
             UpdateHeldItemVisuals();
+            PlayClick();
             GameEvents.RaiseInventoryChanged();
+        }
+
+        void PlayClick()
+        {
+            if (clickAudio == null)
+            {
+                return;
+            }
+
+            if (clickClip != null)
+            {
+                clickAudio.clip = clickClip;
+            }
+
+            if (clickAudio.clip != null)
+            {
+                clickAudio.Play();
+            }
         }
 
         void UpdateHeldItemVisuals()
@@ -192,7 +239,7 @@ namespace LastLight.Inventory
 
             if (flashlightSpotLight != null)
             {
-                flashlightSpotLight.enabled = holdingFlashlight;
+                flashlightSpotLight.enabled = holdingFlashlight && isFlashlightOn;
             }
 
             if (handBatteryObject != null)
@@ -237,7 +284,6 @@ namespace LastLight.Inventory
 
         public bool TryConsumeBattery()
         {
-            // Prefer currently selected slot if it is a battery
             if (slots[selectedIndex].IsOccupied && slots[selectedIndex].Type == ItemType.Battery)
             {
                 slots[selectedIndex] = InventorySlotData.Empty;
@@ -246,7 +292,6 @@ namespace LastLight.Inventory
                 return true;
             }
 
-            // Otherwise consume the first battery in any slot
             for (int i = 0; i < slots.Length; i++)
             {
                 if (slots[i].IsOccupied && slots[i].Type == ItemType.Battery)

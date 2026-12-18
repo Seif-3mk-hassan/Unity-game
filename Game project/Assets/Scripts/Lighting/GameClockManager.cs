@@ -29,6 +29,7 @@ namespace LastLight.Lighting
 
         [Header("Input")]
         [SerializeField] private KeyCode batteryKey = KeyCode.F;
+        [SerializeField] private bool requireBatterySpot = true;
 
         [Header("Testing only")]
         [Tooltip("Used ONLY when no real inventory (GameServices.Inventory) exists, e.g. in Test_M3.")]
@@ -56,6 +57,11 @@ namespace LastLight.Lighting
 
         private void Start()
         {
+            if (requireBatterySpot && FindFirstObjectByType<BatterySpot>() == null)
+            {
+                requireBatterySpot = false;
+            }
+
             if (ambientSource != null)
             {
                 ambientSource.loop = true;
@@ -95,10 +101,18 @@ namespace LastLight.Lighting
                     StartBlackout();
                 }
             }
-            else if (Input.GetKeyDown(batteryKey))
+            else if (!requireBatterySpot && Input.GetKeyDown(batteryKey))
             {
-                // F only does something during a blackout.
+                // Direct F only works when spots are not required; otherwise BatterySpot handles F/E.
                 TryRestoreLights();
+            }
+            else if (requireBatterySpot && Input.GetKeyDown(batteryKey))
+            {
+                // Feedback is handled unless standing at a BatterySpot; let BatterySpot run first if present.
+                if (!BatterySpot.IsPlayerNearAnySpot)
+                {
+                    GameEvents.RaiseFeedbackMessage("Find a Power Box to insert a Battery!");
+                }
             }
         }
 
@@ -123,21 +137,31 @@ namespace LastLight.Lighting
             GameEvents.RaiseBlackoutStarted();
         }
 
+        public bool TryRestoreLightsFromSpot()
+        {
+            return TryRestoreLightsInternal();
+        }
+
         private void TryRestoreLights()
+        {
+            TryRestoreLightsInternal();
+        }
+
+        private bool TryRestoreLightsInternal()
         {
             if (!IsBlackout || !GameSessionState.IsGameplayActive)
             {
-                return;
+                return false;
             }
 
             if (!TryConsumeBattery())
             {
                 GameEvents.RaiseFeedbackMessage("No batteries");
-                return;
+                return false;
             }
 
             IsBlackout = false;
-            LightTimer = lightTimerDuration; // exact reset, never += 60
+            LightTimer = lightTimerDuration; // lights return until next countdown finishes
             // ElapsedTime is intentionally untouched.
 
             if (roomLights != null)
@@ -149,6 +173,7 @@ namespace LastLight.Lighting
             PlaySfx(restoreClip);
 
             GameEvents.RaiseLightsRestored();
+            return true;
         }
 
         private bool TryConsumeBattery()

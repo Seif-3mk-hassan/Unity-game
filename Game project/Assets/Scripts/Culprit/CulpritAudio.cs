@@ -71,7 +71,7 @@ namespace LastLight.Culprit
             if (!GameSessionState.IsGameplayActive ||
                 culpritAI == null ||
                 culpritAI.hasCaughtPlayer ||
-                !culpritAI.isHunting)
+                culpritAI.currentSpeed <= 0.1f)
             {
                 StopAllSounds();
                 return;

@@ -5,6 +5,7 @@ namespace LastLight.Culprit
 {
     // Based on Lab 2 (CharacterController), Lab 3 (Waypoints, Vector3.Distance, LayerMask),
     // Lab 4 (Tags & OnTriggerEnter), and Lab 6 (Animator isWalking / isRunning).
+    // Wanders even when lights are ON; moves faster when lights are OUT.
     public class CulpritAI : MonoBehaviour
     {
         [Header("References")]
@@ -13,12 +14,14 @@ namespace LastLight.Culprit
         [SerializeField] private Transform[] patrolPoints;
         [SerializeField] private LayerMask wallLayer;
 
-        [Header("Walk (Patrol) & Run (Chase) Speeds")]
-        [SerializeField] private float patrolWalkSpeed = 1.6f;
+        [Header("Lights ON vs Lights OUT Speeds")]
+        [SerializeField] private float lightPatrolSpeed = 1.5f;
+        [SerializeField] private float darkPatrolSpeed = 2.2f;
         [SerializeField] private float baseSpeed = 1.8f;
-        [SerializeField] private float runSpeedBonus = 0.8f;
+        [SerializeField] private float maxLightRunSpeed = 2.5f;
+        [SerializeField] private float darkRunBonus = 0.9f;
         [SerializeField] private float speedPerMinute = 0.2f;
-        [SerializeField] private float maxRunSpeed = 3.2f;
+        [SerializeField] private float maxDarkRunSpeed = 3.4f;
 
         [Header("Vision & 4-Second Lose Sight Rule")]
         [SerializeField] private float sightRange = 18f;
@@ -88,7 +91,7 @@ namespace LastLight.Culprit
                 baseSpeed = LevelConfig.Active.culpritBaseSpeed;
             }
 
-            isHunting = false;
+            isHunting = GameServices.Clock != null && GameServices.Clock.IsBlackout;
             isChasingPlayer = false;
             canSeePlayer = false;
             hasCaughtPlayer = false;
@@ -129,12 +132,17 @@ namespace LastLight.Culprit
 
             currentDistanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
 
-            if (!GameSessionState.IsGameplayActive || hasCaughtPlayer || !isHunting)
+            if (!GameSessionState.IsGameplayActive || hasCaughtPlayer)
             {
                 canSeePlayer = false;
                 currentSpeed = 0f;
                 UpdateAnimator(false, false);
                 return;
+            }
+
+            if (GameServices.Clock != null)
+            {
+                isHunting = GameServices.Clock.IsBlackout;
             }
 
             canSeePlayer = CheckLineOfSight();
@@ -173,7 +181,7 @@ namespace LastLight.Culprit
 
         void OnTriggerEnter(Collider other)
         {
-            if (isHunting && !hasCaughtPlayer && other.gameObject.CompareTag(GameLayers.PlayerTag))
+            if (!hasCaughtPlayer && GameSessionState.IsGameplayActive && other.gameObject.CompareTag(GameLayers.PlayerTag))
             {
                 if (HasClearCatchPath())
                 {
@@ -199,7 +207,14 @@ namespace LastLight.Culprit
                 elapsedMinutes = GameServices.Clock.ElapsedMinutes;
             }
 
-            currentSpeed = Mathf.Min(baseSpeed + runSpeedBonus + speedPerMinute * elapsedMinutes, maxRunSpeed);
+            if (isHunting)
+            {
+                currentSpeed = Mathf.Min(baseSpeed + darkRunBonus + speedPerMinute * elapsedMinutes, maxDarkRunSpeed);
+            }
+            else
+            {
+                currentSpeed = Mathf.Min(baseSpeed + speedPerMinute * elapsedMinutes, maxLightRunSpeed);
+            }
 
             Vector3 targetPos = canSeePlayer ? playerTransform.position : lastSeenPosition;
             Vector3 moveDirection = targetPos - transform.position;
@@ -212,7 +227,6 @@ namespace LastLight.Culprit
             }
             else
             {
-                // Reached last seen spot while player is out of sight; wait/scan until timer expires
                 currentSpeed = 0f;
                 UpdateAnimator(false, false);
             }
@@ -252,8 +266,9 @@ namespace LastLight.Culprit
                 return;
             }
 
-            // If blocked by a wall while patrolling, pick another waypoint after a short wait
-            if (Vector3.Distance(transform.position, lastProgressPosition) < 0.05f * patrolWalkSpeed * Time.deltaTime)
+            float activeWalkSpeed = isHunting ? darkPatrolSpeed : lightPatrolSpeed;
+
+            if (Vector3.Distance(transform.position, lastProgressPosition) < 0.05f * activeWalkSpeed * Time.deltaTime)
             {
                 waypointStuckTimer += Time.deltaTime;
                 if (waypointStuckTimer >= 1.5f)
@@ -268,7 +283,7 @@ namespace LastLight.Culprit
             }
             lastProgressPosition = transform.position;
 
-            currentSpeed = patrolWalkSpeed;
+            currentSpeed = activeWalkSpeed;
             MoveAndFace(moveDirection.normalized, currentSpeed);
             UpdateAnimator(true, false);
         }
@@ -356,9 +371,6 @@ namespace LastLight.Culprit
             }
 
             isHunting = true;
-            isChasingPlayer = false;
-            canSeePlayer = false;
-            lostSightTimer = 0f;
             waypointStuckTimer = 0f;
             lastProgressPosition = transform.position;
         }
@@ -374,9 +386,8 @@ namespace LastLight.Culprit
             isChasingPlayer = false;
             canSeePlayer = false;
             lostSightTimer = 0f;
-            currentSpeed = 0f;
-            UpdateAnimator(false, false);
             MoveToFairSpawn();
+            lastProgressPosition = transform.position;
         }
 
         void CatchPlayer()
