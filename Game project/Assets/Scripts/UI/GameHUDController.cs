@@ -1,5 +1,6 @@
-
+using LastLight.Core;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 
@@ -37,20 +38,267 @@ public class GameHUDController : MonoBehaviour
     private Color selectedSlotColor =
         new Color(0.8f, 0.65f, 0.2f, 1f);
 
+    [Header("Shared Flow & Optional Panels")]
+    [SerializeField] private GameObject pausePanel;
+    [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private string startMenuSceneName = "StartMenu";
+    [SerializeField] private float feedbackDuration = 2.5f;
+
     private int selectedSlot = 0;
+    private float feedbackTimer = 0f;
+    private bool lockFeedbackPanel = false;
 
     private void Awake()
     {
+        if (interactionPanel != null)
+            interactionPanel.SetActive(false);
+
         if (feedbackPanel != null)
             feedbackPanel.SetActive(false);
 
         if (evidencePanel != null)
             evidencePanel.SetActive(false);
 
+        if (pausePanel != null)
+            pausePanel.SetActive(false);
+
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(false);
+
         if (progressBar != null)
             progressBar.value = 0f;
 
         UpdateSelectedSlot();
+    }
+
+    private void OnEnable()
+    {
+        GameEvents.OnBlackoutStarted += HandleBlackoutStarted;
+        GameEvents.OnLightsRestored += HandleLightsRestored;
+        GameEvents.OnPlayerCaught += HandlePlayerCaught;
+        GameEvents.OnInventoryChanged += RefreshInventoryUI;
+        GameEvents.OnFeedbackMessage += HandleFeedbackEvent;
+        GameEvents.OnInteractPrompt += HandleInteractPrompt;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.OnBlackoutStarted -= HandleBlackoutStarted;
+        GameEvents.OnLightsRestored -= HandleLightsRestored;
+        GameEvents.OnPlayerCaught -= HandlePlayerCaught;
+        GameEvents.OnInventoryChanged -= RefreshInventoryUI;
+        GameEvents.OnFeedbackMessage -= HandleFeedbackEvent;
+        GameEvents.OnInteractPrompt -= HandleInteractPrompt;
+    }
+
+    private void Start()
+    {
+        RefreshTimerUI();
+        RefreshInventoryUI();
+    }
+
+    private void Update()
+    {
+        if (GameSessionState.CurrentState == GameState.GameOver)
+        {
+            if (Input.GetKeyDown(KeyCode.R))
+            {
+                RetryLevel();
+            }
+            else if (Input.GetKeyDown(KeyCode.M))
+            {
+                ReturnToMainMenu();
+            }
+            return;
+        }
+
+        if (Input.GetKeyDown(KeyCode.Escape) && GameSessionState.CurrentState != GameState.LevelComplete)
+        {
+            TogglePause();
+        }
+
+        if (GameSessionState.CurrentState == GameState.Paused && Input.GetKeyDown(KeyCode.M))
+        {
+            ReturnToMainMenu();
+            return;
+        }
+
+        if (GameSessionState.IsGameplayActive && Input.GetKeyDown(KeyCode.Tab))
+        {
+            ToggleEvidenceView();
+        }
+
+        if (!lockFeedbackPanel && feedbackTimer > 0f && GameSessionState.IsGameplayActive)
+        {
+            feedbackTimer -= Time.deltaTime;
+            if (feedbackTimer <= 0f)
+            {
+                HideFeedback();
+            }
+        }
+
+        RefreshTimerUI();
+    }
+
+    public void RetryLevel()
+    {
+        string currentScene = SceneManager.GetActiveScene().name;
+        GameSessionState.PrepareForSceneLoad(currentScene.StartsWith("Level"));
+        SceneManager.LoadScene(currentScene);
+    }
+
+    public void ReturnToMainMenu()
+    {
+        if (Application.CanStreamedLevelBeLoaded(startMenuSceneName))
+        {
+            GameSessionState.PrepareForSceneLoad(false);
+            SceneManager.LoadScene(startMenuSceneName);
+        }
+        else
+        {
+            Debug.LogWarning("[GameHUDController] '" + startMenuSceneName + "' is not in Build Settings yet.");
+        }
+    }
+
+    public void TogglePause()
+    {
+        if (GameSessionState.CurrentState == GameState.Playing)
+        {
+            GameSessionState.SetState(GameState.Paused);
+            if (pausePanel != null)
+                pausePanel.SetActive(true);
+            else
+            {
+                lockFeedbackPanel = true;
+                ShowFeedback("PAUSED - Esc: Resume | M: Main Menu");
+            }
+        }
+        else if (GameSessionState.CurrentState == GameState.Paused)
+        {
+            GameSessionState.SetState(GameState.Playing);
+            if (pausePanel != null)
+                pausePanel.SetActive(false);
+            lockFeedbackPanel = false;
+            HideFeedback();
+        }
+    }
+
+    private void RefreshTimerUI()
+    {
+        if (GameServices.Clock == null)
+            return;
+
+        if (GameServices.Clock.IsBlackout)
+        {
+            SetTimerDisplay("BLACKOUT! Press F");
+        }
+        else
+        {
+            int secondsLeft = Mathf.CeilToInt(GameServices.Clock.LightTimer);
+            SetTimerDisplay("LIGHTS: " + secondsLeft + "s");
+        }
+    }
+
+    private void RefreshInventoryUI()
+    {
+        IInventoryService inv = GameServices.Inventory;
+        if (inv == null)
+        {
+            int req = LevelConfig.Active != null ? LevelConfig.Active.requiredKeyClues : 3;
+            SetClueCount(0, req);
+            return;
+        }
+
+        SetClueCount(inv.KeyCluesCount, inv.RequiredKeyClues);
+        SetSelectedSlot(inv.SelectedIndex);
+
+        string evidenceSummary = "";
+        int clueNumber = 1;
+
+        for (int i = 0; i < slotTexts.Length; i++)
+        {
+            if (inv.Slots != null && i < inv.Slots.Count && inv.Slots[i].IsOccupied)
+            {
+                InventorySlotData slot = inv.Slots[i];
+                string label = slot.Type == ItemType.Battery ? "Battery" : slot.DisplayTitle;
+                if (string.IsNullOrEmpty(label))
+                {
+                    label = slot.Type.ToString();
+                }
+
+                SetInventorySlot(i, label);
+
+                if (slot.Type == ItemType.KeyClue || slot.Type == ItemType.DecoyClue)
+                {
+                    string prefix = slot.Type == ItemType.KeyClue ? "[KEY] " : "[DECOY] ";
+                    evidenceSummary += clueNumber + ". " + prefix + slot.DisplayTitle + ": " + slot.ClueDetailText + "\n";
+                    clueNumber++;
+                }
+            }
+            else
+            {
+                SetInventorySlot(i, "Empty");
+            }
+        }
+
+        if (string.IsNullOrEmpty(evidenceSummary))
+        {
+            evidenceSummary = "No clues collected yet.";
+        }
+        SetEvidenceList(evidenceSummary);
+    }
+
+    private void HandleBlackoutStarted()
+    {
+        HandleFeedbackEvent("BLACKOUT! Press F to use a Battery");
+    }
+
+    private void HandleLightsRestored()
+    {
+        HandleFeedbackEvent("Lights Restored! Culprit Driven Back");
+    }
+
+    private void HandlePlayerCaught()
+    {
+        HideInteractionPrompt();
+        HideEvidenceView();
+
+        GameSessionState.SetState(GameState.GameOver);
+
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(true);
+        }
+
+        lockFeedbackPanel = true;
+        ShowFeedback("CAUGHT BY CULPRIT! Press R to Retry | M for Menu");
+    }
+
+    private void HandleFeedbackEvent(string message)
+    {
+        if (string.IsNullOrEmpty(message))
+        {
+            lockFeedbackPanel = false;
+            feedbackTimer = 0f;
+            HideFeedback();
+            return;
+        }
+
+        lockFeedbackPanel = false;
+        feedbackTimer = feedbackDuration;
+        ShowFeedback(message);
+    }
+
+    private void HandleInteractPrompt(string prompt, float progress)
+    {
+        if (string.IsNullOrEmpty(prompt))
+        {
+            HideInteractionPrompt();
+        }
+        else
+        {
+            ShowInteractionPrompt(prompt, progress);
+        }
     }
 
     public void SetTimerDisplay(string message)
