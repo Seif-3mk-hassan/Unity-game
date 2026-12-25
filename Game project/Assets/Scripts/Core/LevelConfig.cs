@@ -2,9 +2,7 @@ using UnityEngine;
 
 namespace LastLight.Core
 {
-    /// <summary>
-    /// Placed once per level scene by Member 1 to supply tuned v1.1 parameters and case story text.
-    /// </summary>
+
     public class LevelConfig : MonoBehaviour
     {
         public static LevelConfig Active { get; private set; }
@@ -21,7 +19,7 @@ namespace LastLight.Core
         public int placedBatteryCount = 6;
         public float culpritBaseSpeed = 1.8f;
 
-        [Header("Case Report (Shown by Member 6 on Level Complete)")]
+        [Header("Case Report (Shown on Level Complete)")]
         public string caseTitle = "Case 01";
         [TextArea(3, 8)]
         public string caseReportText = "Describe what happened and who is responsible.";

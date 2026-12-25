@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b387efd2d9a84b6488788d828182ba3d, type: 3}
+  m_Name: Case02
+  m_EditorClassIdentifier: Assembly-CSharp::CaseDefinition
+  caseTitle: Case 02 - The Quiet Apartment
+  nextScene: Level03
+  exitHint: green exit in the southwest room
+  briefing: 'Tenant Nora Bell disappeared after reporting repeated visits by the building caretaker. Her apartment looks as if she left willingly, but her belongings tell a different story.
+
+
+    Recover four key clues that explain who entered the apartment and how the departure was staged.'
+  conclusion: 'The spare-key receipt and entry log place caretaker Mason Reed in Nora''s apartment. Her unsent note records his threats, while the packed suitcase contains his maintenance gloves.
+
+
+    Reed staged the departure to hide Nora''s discovery of his thefts. Give the police these connected records.'
+  keyClues:
+  - id: l2-sparekey
+    title: Spare-key receipt
+    detail: Mason Reed signed out Nora Bell's spare key on the night she vanished. There is no record that he returned it.
+  - id: l2-entrylog
+    title: Building entry log
+    detail: The log records Reed entering after Nora's final call. No moving company or taxi arrived. Her supposed departure was not witnessed.
+  - id: l2-note
+    title: Unsent note
+    detail: Nora wrote that the caretaker had threatened her after she noticed missing valuables. The note names Mason Reed and asks the police to check his key access.
+  - id: l2-gloves
+    title: Maintenance gloves
+    detail: Reed's marked work gloves were packed beneath Nora's clothes. They connect the caretaker to the suitcase arranged to imitate a voluntary departure.
+  decoyClues:
+  - id: l2-menu
+    title: Takeaway menu
+    detail: A public restaurant menu with no writing. It tells us nothing about Nora's disappearance.
+  - id: l2-bill
+    title: Paid utility bill
+    detail: An ordinary bill marked paid before the incident. No unusual transactions are recorded.
+  - id: l2-card
+    title: Holiday postcard
+    detail: A postcard sent years ago. It does not describe Nora's current plans or anyone in the building.
+  - id: l2-list
+    title: Shopping list
+    detail: A list of common groceries. No dates or names connect it to the staged departure.

@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b387efd2d9a84b6488788d828182ba3d, type: 3}
+  m_Name: Case03
+  m_EditorClassIdentifier: Assembly-CSharp::CaseDefinition
+  caseTitle: Case 03 - Ward C
+  nextScene: 
+  exitHint: green exit in the southwest room
+  briefing: 'Records from a closed hospital ward have been erased. The overnight staff say a routine outage destroyed them, but a missing investigator had been tracing fraudulent patient accounts.
+
+
+    Recover five linked records and report the person who ordered the cover-up.'
+  conclusion: 'Five records establish the cover-up: the backup log records a manual deletion, the duty roster places Dr Iris Shaw at the terminal, her access badge opens the records room, the ledger reveals false charges, and her signed order directs staff to erase the backups.
+
+
+    Shaw used the outage as cover to hide the fraud. All three investigations are ready for the police.'
+  keyClues:
+  - id: l3-backup
+    title: Backup log
+    detail: The backup system was manually stopped before the power outage. A routine electrical fault could not have issued this command.
+  - id: l3-roster
+    title: Night duty roster
+    detail: Dr Iris Shaw was the only supervisor on duty at the terminal when the backups were stopped.
+  - id: l3-badge
+    title: Records-room badge
+    detail: Badge IS-07 belongs to Iris Shaw. It was used to enter the records room just before the manual deletion.
+  - id: l3-ledger
+    title: Hidden billing ledger
+    detail: The ledger links fictitious patient charges to Shaw's approval codes. This explains why the records were targeted.
+  - id: l3-order
+    title: Signed disposal order
+    detail: Shaw signed an instruction to erase the backup tapes. The order, roster, badge, log and ledger connect her directly to the fraud and its concealment.
+  decoyClues:
+  - id: l3-leaflet
+    title: Visitor leaflet
+    detail: A standard visiting-hours leaflet. It has no connection to record access or billing.
+  - id: l3-invoice
+    title: Linen invoice
+    detail: An ordinary paid linen invoice from the previous year. It is unrelated to the erased accounts.
+  - id: l3-tag
+    title: Empty supply tag
+    detail: A blank inventory tag for a supply cupboard. There are no identifying details.
+  - id: l3-manual
+    title: Equipment manual
+    detail: A general maintenance guide. It contains no instructions for the records system.
+  - id: l3-schedule
+    title: Old cleaning rota
+    detail: A superseded cleaning schedule. Everyone listed had left before the night of the deletion.

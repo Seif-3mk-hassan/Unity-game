@@ -43,7 +43,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: a7091f7b917d7e943beb06db935303c5, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -180,12 +180,13 @@ MonoBehaviour:
   roomLights: {fileID: 0}
   ambientSource: {fileID: 3213747872411910604}
   sfxSource: {fileID: 2509189521801506368}
-  ambientVolumeLit: 0.5
-  ambientVolumeBlackout: 0.1
-  blackoutClip: {fileID: 0}
+  ambientVolumeLit: 0
+  ambientVolumeBlackout: 0.45
+  blackoutClip: {fileID: 8300000, guid: a7091f7b917d7e943beb06db935303c5, type: 3}
   restoreClip: {fileID: 0}
   batteryKey: 102
-  mockBatteries: 2
+  requireBatterySpot: 1
+  mockBatteries: 0
   showDebugOverlay: 0
 --- !u!114 &1376477315262935495
 MonoBehaviour:
@@ -246,11 +247,11 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 8b3c2e75b5d9f294185b63398af215d6, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0

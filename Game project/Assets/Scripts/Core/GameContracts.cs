@@ -20,9 +20,6 @@ namespace LastLight.Core
         GameOver
     }
 
-    /// <summary>
-    /// Shared tag and layer names matching ProjectSettings/TagManager.asset.
-    /// </summary>
     public static class GameLayers
     {
         public const string PlayerTag = "Player";
@@ -37,28 +34,24 @@ namespace LastLight.Core
         public static int PickupRaycastMask => LayerMask.GetMask(WallLayer, InteractableLayer);
     }
 
-    /// <summary>
-    /// Global events connecting Member 2, 3, 4, 5, and 6 systems without tight coupling.
-    /// </summary>
     public static class GameEvents
     {
-        /// <summary>Fired once by M3 when LightTimer reaches 0.</summary>
+
         public static event Action OnBlackoutStarted;
 
-        /// <summary>Fired once by M3 when a battery is consumed (F) during blackout.</summary>
         public static event Action OnLightsRestored;
 
-        /// <summary>Fired once by M4 when the culprit catches the player (d <= 1.0 m).</summary>
         public static event Action OnPlayerCaught;
 
-        /// <summary>Fired by M5 whenever slots, selection, or item counts change.</summary>
         public static event Action OnInventoryChanged;
 
-        /// <summary>Fired by M2/M3/M5/M6 to show brief HUD feedback ("Inventory full", "Not enough evidence", etc.).</summary>
         public static event Action<string> OnFeedbackMessage;
 
-        /// <summary>Fired by M2 while aiming at an item within 1.5 m: (promptText, holdProgress0To1). Empty string hides prompt.</summary>
         public static event Action<string, float> OnInteractPrompt;
+
+        public static event Action<float> OnStaminaChanged;
+
+        public static event Action<string, string> OnNoteOpened;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -69,6 +62,8 @@ namespace LastLight.Core
             OnInventoryChanged = null;
             OnFeedbackMessage = null;
             OnInteractPrompt = null;
+            OnStaminaChanged = null;
+            OnNoteOpened = null;
         }
 
         public static void RaiseBlackoutStarted() => OnBlackoutStarted?.Invoke();
@@ -77,11 +72,10 @@ namespace LastLight.Core
         public static void RaiseInventoryChanged() => OnInventoryChanged?.Invoke();
         public static void RaiseFeedbackMessage(string message) => OnFeedbackMessage?.Invoke(message);
         public static void RaiseInteractPrompt(string prompt, float progress) => OnInteractPrompt?.Invoke(prompt, progress);
+        public static void RaiseStaminaChanged(float normalized) => OnStaminaChanged?.Invoke(normalized);
+        public static void RaiseNoteOpened(string title, string body) => OnNoteOpened?.Invoke(title, body);
     }
 
-    /// <summary>
-    /// Shared gameplay pause/end-state gate checked by M2, M3, M4, M5, and managed by M6.
-    /// </summary>
     public static class GameSessionState
     {
         public static GameState CurrentState { get; private set; } = GameState.Playing;
@@ -112,9 +106,6 @@ namespace LastLight.Core
             }
         }
 
-        /// <summary>
-        /// Always call before SceneManager.LoadScene so the next scene never starts frozen.
-        /// </summary>
         public static void PrepareForSceneLoad(bool lockCursor)
         {
             CurrentState = GameState.Playing;
@@ -132,15 +123,14 @@ namespace LastLight.Core
         public string ItemId;
         public string DisplayTitle;
         public string ClueDetailText;
+        public int Count;
 
         public bool IsEmpty => !IsOccupied;
+        public int EffectiveCount => IsOccupied ? Mathf.Max(1, Count) : 0;
 
         public static InventorySlotData Empty => default;
     }
 
-    /// <summary>
-    /// Implemented by M5's WorldItem component on pickup prefabs; consumed by M2's raycast.
-    /// </summary>
     public interface IWorldItem
     {
         ItemType Type { get; }
@@ -150,9 +140,6 @@ namespace LastLight.Core
         bool IsCollected { get; }
     }
 
-    /// <summary>
-    /// Implemented by M5's InventoryManager; consumed by M2 (pickup), M3 (battery), and M6 (HUD/Exit).
-    /// </summary>
     public interface IInventoryService
     {
         IReadOnlyList<InventorySlotData> Slots { get; }
@@ -165,9 +152,6 @@ namespace LastLight.Core
         bool TryConsumeBattery();
     }
 
-    /// <summary>
-    /// Implemented by M3's GameClockManager; consumed by M4 (ElapsedMinutes) and M6 (HUD).
-    /// </summary>
     public interface IClockService
     {
         float ElapsedTime { get; }
@@ -176,10 +160,6 @@ namespace LastLight.Core
         bool IsBlackout { get; }
     }
 
-    /// <summary>
-    /// Lightweight service registry so members can test with mocks in Test_MX scenes
-    /// and seamlessly plug into real systems in Level01-03.
-    /// </summary>
     public static class GameServices
     {
         public static IInventoryService Inventory { get; set; }

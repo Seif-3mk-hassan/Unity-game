@@ -86,3 +86,7 @@ ehthumbs_vista.db
 
 # Linux
 .directory
+
+# Local archive bundles & logs (exceed GitHub 100 MB file limit)
+/*.zip
+debug.log

@@ -1,15 +1,10 @@
 using UnityEngine;
 using LastLight.Core;
+using LastLight.World;
 
 namespace LastLight.Lighting
 {
-    /// <summary>
-    /// M3 - Owns the two clocks and the blackout loop.
-    ///  - ElapsedTime : total play time, keeps running during blackouts, never reset by batteries.
-    ///  - LightTimer  : counts 60 -> 0 only while lights are ON. At 0 the blackout starts.
-    /// During a blackout, pressing F spends one battery (from M5's inventory) and restores lights.
-    /// Other members read this through GameServices.Clock (IClockService).
-    /// </summary>
+
     public class GameClockManager : MonoBehaviour, IClockService
     {
         [Header("Timing")]
@@ -22,8 +17,8 @@ namespace LastLight.Lighting
         [SerializeField] private AudioSource sfxSource;
 
         [Header("Audio")]
-        [Range(0f, 1f)] [SerializeField] private float ambientVolumeLit = 0.5f;
-        [Range(0f, 1f)] [SerializeField] private float ambientVolumeBlackout = 0.1f;
+        [Range(0f, 1f)] [SerializeField] private float ambientVolumeLit = 0f;
+        [Range(0f, 1f)] [SerializeField] private float ambientVolumeBlackout = 0.45f;
         [SerializeField] private AudioClip blackoutClip;
         [SerializeField] private AudioClip restoreClip;
 
@@ -32,7 +27,7 @@ namespace LastLight.Lighting
         [SerializeField] private bool requireBatterySpot = true;
 
         [Header("Testing only")]
-        [Tooltip("Used ONLY when no real inventory (GameServices.Inventory) exists, e.g. in Test_M3.")]
+        [Tooltip("Used ONLY when no real inventory (GameServices.Inventory) exists.")]
         [SerializeField] private int mockBatteries = 2;
         [SerializeField] private bool showDebugOverlay = false;
 
@@ -40,6 +35,8 @@ namespace LastLight.Lighting
         public int ElapsedMinutes => Mathf.FloorToInt(ElapsedTime / 60f);
         public float LightTimer { get; private set; }
         public bool IsBlackout { get; private set; }
+
+        private bool ambientPausedByPause;
 
         private void Awake()
         {
@@ -65,10 +62,11 @@ namespace LastLight.Lighting
             if (ambientSource != null)
             {
                 ambientSource.loop = true;
-                ambientSource.volume = ambientVolumeLit;
-                if (ambientSource.clip != null && !ambientSource.isPlaying)
+                ambientSource.playOnAwake = false;
+                ambientSource.volume = 0f;
+                if (ambientSource.isPlaying)
                 {
-                    ambientSource.Play();
+                    ambientSource.Stop();
                 }
             }
         }
@@ -85,15 +83,33 @@ namespace LastLight.Lighting
         {
             if (!GameSessionState.IsGameplayActive)
             {
+                if (ambientSource != null && ambientSource.isPlaying)
+                {
+                    if (GameSessionState.CurrentState == GameState.Paused)
+                    {
+                        ambientSource.Pause();
+                        ambientPausedByPause = true;
+                    }
+                    else
+                    {
+                        ambientSource.Stop();
+                        ambientPausedByPause = false;
+                    }
+                }
                 return;
             }
 
-            // Clock 1: total time. Runs in light AND dark.
+            if (ambientPausedByPause && IsBlackout && ambientSource != null)
+            {
+                ambientSource.UnPause();
+                ambientPausedByPause = false;
+            }
+
             ElapsedTime += Time.deltaTime;
 
             if (!IsBlackout)
             {
-                // Clock 2: light countdown. Only while lights are on.
+
                 LightTimer = Mathf.Max(0f, LightTimer - Time.deltaTime);
 
                 if (LightTimer <= 0f)
@@ -103,15 +119,15 @@ namespace LastLight.Lighting
             }
             else if (!requireBatterySpot && Input.GetKeyDown(batteryKey))
             {
-                // Direct F only works when spots are not required; otherwise BatterySpot handles F/E.
+
                 TryRestoreLights();
             }
             else if (requireBatterySpot && Input.GetKeyDown(batteryKey))
             {
-                // Feedback is handled unless standing at a BatterySpot; let BatterySpot run first if present.
-                if (!BatterySpot.IsPlayerNearAnySpot)
+
+                if (!BatterySpot.IsPlayerNearAnySpot && !HideoutSpot.IsPlayerHidden)
                 {
-                    GameEvents.RaiseFeedbackMessage("Find a Power Box to insert a Battery!");
+                    GameEvents.RaiseFeedbackMessage("Find the Breaker Box to insert a Battery!");
                 }
             }
         }
@@ -120,7 +136,7 @@ namespace LastLight.Lighting
         {
             if (IsBlackout)
             {
-                return; // runs once per cycle
+                return;
             }
 
             LightTimer = 0f;
@@ -131,8 +147,9 @@ namespace LastLight.Lighting
                 roomLights.SetLights(false);
             }
 
-            SetAmbient(ambientVolumeBlackout);
-            PlaySfx(blackoutClip);
+            SetAmbientEnabled(true);
+            AudioClip clipToPlay = blackoutClip != null ? blackoutClip : (sfxSource != null ? sfxSource.clip : null);
+            PlaySfx(clipToPlay);
 
             GameEvents.RaiseBlackoutStarted();
         }
@@ -161,15 +178,14 @@ namespace LastLight.Lighting
             }
 
             IsBlackout = false;
-            LightTimer = lightTimerDuration; // lights return until next countdown finishes
-            // ElapsedTime is intentionally untouched.
+            LightTimer = lightTimerDuration;
 
             if (roomLights != null)
             {
                 roomLights.SetLights(true);
             }
 
-            SetAmbient(ambientVolumeLit);
+            SetAmbientEnabled(false);
             PlaySfx(restoreClip);
 
             GameEvents.RaiseLightsRestored();
@@ -183,7 +199,6 @@ namespace LastLight.Lighting
                 return GameServices.Inventory.TryConsumeBattery();
             }
 
-            // Test_M3 fallback so the loop can be tested before M5's inventory exists.
             if (mockBatteries > 0)
             {
                 mockBatteries--;
@@ -193,11 +208,31 @@ namespace LastLight.Lighting
             return false;
         }
 
-        private void SetAmbient(float volume)
+        private void SetAmbientEnabled(bool active)
         {
-            if (ambientSource != null)
+            if (ambientSource == null)
             {
-                ambientSource.volume = volume;
+                return;
+            }
+
+            ambientPausedByPause = false;
+
+            if (active)
+            {
+                ambientSource.loop = true;
+                ambientSource.volume = ambientVolumeBlackout > 0f ? ambientVolumeBlackout : 0.45f;
+                if (ambientSource.clip != null && !ambientSource.isPlaying)
+                {
+                    ambientSource.Play();
+                }
+            }
+            else
+            {
+                ambientSource.volume = ambientVolumeLit;
+                if (ambientSource.isPlaying)
+                {
+                    ambientSource.Stop();
+                }
             }
         }
 

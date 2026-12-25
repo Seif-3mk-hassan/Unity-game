@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b387efd2d9a84b6488788d828182ba3d, type: 3}
+  m_Name: Case01
+  m_EditorClassIdentifier: Assembly-CSharp::CaseDefinition
+  caseTitle: Case 01 - The Empty Frame
+  nextScene: Level02
+  exitHint: green exit in the southwest room
+  briefing: 'A valuable portrait vanished during a private gathering at Vale House. The doors were locked, and every guest denies entering the study.
+
+
+    Search the rooms. Recover three pieces of linked evidence and leave to report who staged the theft.'
+  conclusion: 'The loose cufflink matches the initials H.V. The visitors'' book places Henry Voss in the study, and the hidden sale agreement shows he had already promised the portrait to a buyer.
+
+
+    Voss used the gathering to remove the portrait and stage a burglary.'
+  keyClues:
+  - id: l1-cufflink
+    title: Brass cufflink
+    detail: Initials H.V. are engraved on the cufflink. It was caught behind the empty picture frame. This places someone with those initials beside the missing portrait.
+  - id: l1-guestbook
+    title: Visitors' book
+    detail: Henry Voss signed in as the evening's art appraiser. A note beside his name grants him access to the study. The initials match the cufflink.
+  - id: l1-sale
+    title: Hidden sale note
+    detail: Voss promised the portrait to a private buyer before the gathering took place. Together with the cufflink and visitors' book, it establishes motive and access.
+  decoyClues:
+  - id: l1-receipt
+    title: Tea receipt
+    detail: A delivery receipt for tea bought a month ago. It has no link to tonight's visitors or the missing portrait.
+  - id: l1-letter
+    title: Old family letter
+    detail: An ordinary birthday letter from a relative overseas. It predates the portrait's disappearance. Unrelated evidence.
+  - id: l1-program
+    title: Concert program
+    detail: A program left by an earlier visitor. No names or times connect it to the theft. It can be discarded.

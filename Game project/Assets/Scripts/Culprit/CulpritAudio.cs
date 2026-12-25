@@ -3,10 +3,10 @@ using UnityEngine;
 
 namespace LastLight.Culprit
 {
-    // Based on Lab 5 (AudioSource, Play(), Stop(), volume).
+
     public class CulpritAudio : MonoBehaviour
     {
-        [Header("Audio Sources (Lab 5)")]
+        [Header("Audio Sources")]
         [SerializeField] private AudioSource walkAudio;
         [SerializeField] private AudioSource nearAudio;
 
@@ -14,7 +14,7 @@ namespace LastLight.Culprit
         [SerializeField] private AudioClip walkClip;
         [SerializeField] private AudioClip nearClip;
 
-        [Header("Distance Settings (Homeplay 3: 20 m max)")]
+        [Header("Distance Settings")]
         [SerializeField] private float maxHearingDistance = 20f;
         [SerializeField] private float nearWarningDistance = 10f;
         [SerializeField] private float minWalkInterval = 0.3f;
@@ -85,7 +85,6 @@ namespace LastLight.Culprit
                 return;
             }
 
-            // 1) Walk footsteps within 20 m (volume = 1 - d / 20, interval = max(0.3, 1.5 * d / 20))
             currentVolume = Mathf.Clamp01(1f - (d / maxHearingDistance));
             currentInterval = Mathf.Max(minWalkInterval, maxWalkInterval * (d / maxHearingDistance));
 
@@ -107,7 +106,6 @@ namespace LastLight.Culprit
                 }
             }
 
-            // 2) "Culprit is near" tension sound within nearWarningDistance (10 m)
             if (nearAudio != null)
             {
                 if (d <= nearWarningDistance)

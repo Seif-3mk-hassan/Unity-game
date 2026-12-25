@@ -1,12 +1,10 @@
 using LastLight.Core;
+using LastLight.World;
 using UnityEngine;
 
 namespace LastLight.Lighting
 {
-    /// <summary>
-    /// Physical Power Box / Battery Spot. During a blackout, the player must walk here
-    /// and press F or E to insert a Battery and bring the room lights back on.
-    /// </summary>
+
     public class BatterySpot : MonoBehaviour
     {
         public static bool IsPlayerNearAnySpot { get; private set; }
@@ -67,7 +65,7 @@ namespace LastLight.Lighting
             }
 
             float dist = Vector3.Distance(transform.position, playerTransform.position);
-            bool inRange = dist <= interactDistance && isBlackout;
+            bool inRange = dist <= interactDistance && isBlackout && !HideoutSpot.IsPlayerHidden;
 
             if (inRange)
             {

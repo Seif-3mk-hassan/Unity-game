@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2334745205266822913}
   - component: {fileID: 8675722113960405029}
   - component: {fileID: 6997728901568405441}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Culprit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -270,15 +270,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LastLight.Culprit.CulpritAI
   playerTransform: {fileID: 0}
   spawnPoints: []
+  patrolPoints: []
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  lightPatrolSpeed: 1.5
+  darkPatrolSpeed: 2.2
   baseSpeed: 1.8
+  maxLightRunSpeed: 2.5
+  darkRunBonus: 0.9
   speedPerMinute: 0.2
-  maxSpeed: 3
+  maxDarkRunSpeed: 3.4
+  sightRange: 18
+  fieldOfView: 140
+  closeSenseRange: 2.5
+  loseSightDuration: 4
+  eyeHeight: 1.5
+  playerChestHeight: 1.1
   minSpawnDistance: 30
   catchDistance: 1
   fallbackElapsedMinutes: 0
   animator: {fileID: 0}
   isHunting: 0
+  isChasingPlayer: 0
+  canSeePlayer: 0
   hasCaughtPlayer: 0
+  lostSightTimer: 0
   currentDistanceToPlayer: 999
   currentSpeed: 0
 --- !u!114 &6997728901568405441

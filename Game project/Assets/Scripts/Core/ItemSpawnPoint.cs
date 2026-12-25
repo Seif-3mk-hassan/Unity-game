@@ -2,9 +2,7 @@ using UnityEngine;
 
 namespace LastLight.Core
 {
-    /// <summary>
-    /// Placed by Member 1 on every marker under ItemPoints; read by Member 5's LevelItemSpawner.
-    /// </summary>
+
     public class ItemSpawnPoint : MonoBehaviour
     {
         [Tooltip("Identifier for the room containing this point (used to enforce max 2 batteries per room).")]

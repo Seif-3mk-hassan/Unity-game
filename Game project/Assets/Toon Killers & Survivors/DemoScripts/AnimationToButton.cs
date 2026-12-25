@@ -9,10 +9,20 @@ public class AnimationToButton : MonoBehaviour
     // Use this for initialization
     void Start()
     {
-        anim = GetComponent<Animator>();
-        RuntimeAnimatorController rac = anim.runtimeAnimatorController;
+        GameObject panelObj = GameObject.Find("aPanel");
+        if (panelObj == null)
+        {
+            return;
+        }
 
-        Transform panel = GameObject.Find("aPanel").transform;
+        anim = GetComponent<Animator>();
+        if (anim == null || anim.runtimeAnimatorController == null)
+        {
+            return;
+        }
+
+        RuntimeAnimatorController rac = anim.runtimeAnimatorController;
+        Transform panel = panelObj.transform;
         Transform prefab = panel.GetChild(0);
 
         bool parsed = false;

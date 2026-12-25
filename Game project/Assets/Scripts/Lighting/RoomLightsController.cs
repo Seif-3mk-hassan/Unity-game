@@ -4,11 +4,7 @@ using UnityEngine.Rendering;
 
 namespace LastLight.Lighting
 {
-    /// <summary>
-    /// M3 - Turns every realtime Light under M1's "RoomLights" parent on/off.
-    /// Never touches the Player's Flashlight or VisibilityRing because they are not under RoomLights.
-    /// Also forces a dark environment (no skybox daylight / ambient glow) so a blackout is truly dark.
-    /// </summary>
+
     public class RoomLightsController : MonoBehaviour
     {
         [Header("Room lights")]
@@ -35,7 +31,6 @@ namespace LastLight.Lighting
             }
         }
 
-        /// <summary>Re-scan the RoomLights children (call if lights are added at runtime).</summary>
         public void CacheLights()
         {
             lights.Clear();
@@ -64,7 +59,6 @@ namespace LastLight.Lighting
             }
         }
 
-        /// <summary>true = lights on (only the ones that were enabled at start), false = all off.</summary>
         public void SetLights(bool on)
         {
             AreLightsOn = on;

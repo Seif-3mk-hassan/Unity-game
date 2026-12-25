@@ -1,11 +1,11 @@
 using LastLight.Core;
+using LastLight.World;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace LastLight.Culprit
 {
-    // Based on Lab 2 (CharacterController), Lab 3 (Waypoints, Vector3.Distance, LayerMask),
-    // Lab 4 (Tags & OnTriggerEnter), and Lab 6 (Animator isWalking / isRunning).
-    // Wanders even when lights are ON; moves faster when lights are OUT.
+
     public class CulpritAI : MonoBehaviour
     {
         [Header("References")]
@@ -36,7 +36,7 @@ namespace LastLight.Culprit
         [SerializeField] private float catchDistance = 1.0f;
         [SerializeField] private int fallbackElapsedMinutes = 0;
 
-        [Header("Animation (Lab 6)")]
+        [Header("Animation")]
         [SerializeField] private Animator animator;
 
         [HideInInspector] public bool isHunting = false;
@@ -48,6 +48,7 @@ namespace LastLight.Culprit
         [HideInInspector] public float currentSpeed = 0f;
 
         private CharacterController controller;
+        private NavMeshPath navPath;
         private int currentPatrolIndex = 0;
         private float waypointStuckTimer = 0f;
         private Vector3 lastSeenPosition;
@@ -56,6 +57,7 @@ namespace LastLight.Culprit
         void Start()
         {
             controller = GetComponent<CharacterController>();
+            navPath = new NavMeshPath();
 
             if (animator == null)
             {
@@ -89,6 +91,14 @@ namespace LastLight.Culprit
             if (LevelConfig.Active != null)
             {
                 baseSpeed = LevelConfig.Active.culpritBaseSpeed;
+            }
+            else
+            {
+                LevelProfile profile = FindFirstObjectByType<LevelProfile>();
+                if (profile != null)
+                {
+                    baseSpeed = profile.culpritBaseSpeed;
+                }
             }
 
             isHunting = GameServices.Clock != null && GameServices.Clock.IsBlackout;
@@ -132,7 +142,7 @@ namespace LastLight.Culprit
 
             currentDistanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
 
-            if (!GameSessionState.IsGameplayActive || hasCaughtPlayer)
+            if (!GameplayGate.IsGameplayActive || hasCaughtPlayer)
             {
                 canSeePlayer = false;
                 currentSpeed = 0f;
@@ -181,7 +191,7 @@ namespace LastLight.Culprit
 
         void OnTriggerEnter(Collider other)
         {
-            if (!hasCaughtPlayer && GameSessionState.IsGameplayActive && other.gameObject.CompareTag(GameLayers.PlayerTag))
+            if (!hasCaughtPlayer && GameplayGate.IsGameplayActive && other.gameObject.CompareTag(GameLayers.PlayerTag))
             {
                 if (HasClearCatchPath())
                 {
@@ -192,20 +202,12 @@ namespace LastLight.Culprit
 
         public void SetFallbackElapsedMinutes(int minutes)
         {
-            if (minutes < 0)
-            {
-                minutes = 0;
-            }
-            fallbackElapsedMinutes = minutes;
+            fallbackElapsedMinutes = Mathf.Max(0, minutes);
         }
 
         void RunTowardTarget()
         {
-            int elapsedMinutes = fallbackElapsedMinutes;
-            if (GameServices.Clock != null)
-            {
-                elapsedMinutes = GameServices.Clock.ElapsedMinutes;
-            }
+            int elapsedMinutes = GameServices.Clock != null ? GameServices.Clock.ElapsedMinutes : fallbackElapsedMinutes;
 
             if (isHunting)
             {
@@ -217,12 +219,11 @@ namespace LastLight.Culprit
             }
 
             Vector3 targetPos = canSeePlayer ? playerTransform.position : lastSeenPosition;
-            Vector3 moveDirection = targetPos - transform.position;
-            moveDirection.y = 0f;
+            Vector3 steeringDir = GetSteeringDirection(targetPos, out float remainingDistance);
 
-            if (moveDirection.magnitude > 0.35f)
+            if (remainingDistance > 0.35f && steeringDir.sqrMagnitude > 0.001f)
             {
-                MoveAndFace(moveDirection.normalized, currentSpeed);
+                MoveAndFace(steeringDir, currentSpeed);
                 UpdateAnimator(false, true);
             }
             else
@@ -255,10 +256,9 @@ namespace LastLight.Culprit
                 return;
             }
 
-            Vector3 moveDirection = targetPoint.position - transform.position;
-            moveDirection.y = 0f;
+            Vector3 steeringDir = GetSteeringDirection(targetPoint.position, out float remainingDistance);
 
-            if (moveDirection.magnitude <= 1.0f)
+            if (remainingDistance <= 1.0f || steeringDir.sqrMagnitude < 0.001f)
             {
                 AdvancePatrolPoint();
                 waypointStuckTimer = 0f;
@@ -284,8 +284,39 @@ namespace LastLight.Culprit
             lastProgressPosition = transform.position;
 
             currentSpeed = activeWalkSpeed;
-            MoveAndFace(moveDirection.normalized, currentSpeed);
+            MoveAndFace(steeringDir, currentSpeed);
             UpdateAnimator(true, false);
+        }
+
+        Vector3 GetSteeringDirection(Vector3 targetWorldPos, out float flatDistance)
+        {
+            Vector3 direct = targetWorldPos - transform.position;
+            direct.y = 0f;
+            flatDistance = direct.magnitude;
+
+            if (flatDistance <= 0.01f)
+            {
+                return Vector3.zero;
+            }
+
+            if (navPath != null &&
+                NavMesh.SamplePosition(transform.position, out NavMeshHit startHit, 2.0f, NavMesh.AllAreas) &&
+                NavMesh.SamplePosition(targetWorldPos, out NavMeshHit endHit, 2.0f, NavMesh.AllAreas) &&
+                NavMesh.CalculatePath(startHit.position, endHit.position, NavMesh.AllAreas, navPath) &&
+                navPath.corners != null && navPath.corners.Length >= 2)
+            {
+                for (int i = 1; i < navPath.corners.Length; i++)
+                {
+                    Vector3 toCorner = navPath.corners[i] - transform.position;
+                    toCorner.y = 0f;
+                    if (toCorner.magnitude > 0.25f)
+                    {
+                        return toCorner.normalized;
+                    }
+                }
+            }
+
+            return direct.normalized;
         }
 
         void MoveAndFace(Vector3 normalizedDirection, float speed)
@@ -307,7 +338,7 @@ namespace LastLight.Culprit
 
         bool CheckLineOfSight()
         {
-            if (playerTransform == null || currentDistanceToPlayer > sightRange)
+            if (HideoutSpot.IsPlayerHidden || playerTransform == null || currentDistanceToPlayer > sightRange)
             {
                 return false;
             }
@@ -331,7 +362,7 @@ namespace LastLight.Culprit
 
         bool HasClearCatchPath()
         {
-            if (playerTransform == null)
+            if (HideoutSpot.IsPlayerHidden || playerTransform == null)
             {
                 return false;
             }
@@ -365,7 +396,7 @@ namespace LastLight.Culprit
 
         void HandleBlackoutStarted()
         {
-            if (hasCaughtPlayer || !GameSessionState.IsGameplayActive)
+            if (hasCaughtPlayer || !GameplayGate.IsGameplayActive)
             {
                 return;
             }
@@ -429,7 +460,7 @@ namespace LastLight.Culprit
                         continue;
                     }
 
-                    float dist = Vector3.Distance(spawnPoints[i].position, playerTransform.position);
+                    float dist = MeasureDistanceToPlayer(spawnPoints[i].position);
                     if (dist > farthestDistance)
                     {
                         farthestDistance = dist;
@@ -443,15 +474,9 @@ namespace LastLight.Culprit
                     }
                 }
 
-                if (validCount > 0)
-                {
-                    chosenSpawn = validSpawns[Random.Range(0, validCount)];
-                }
-                else
-                {
-                    chosenSpawn = farthestSpawn;
-                    Debug.LogWarning("CulpritAI: No spawn point >= 30m found; using farthest spawn.");
-                }
+                chosenSpawn = validCount > 0
+                    ? validSpawns[Random.Range(0, validCount)]
+                    : farthestSpawn;
             }
 
             if (chosenSpawn != null)
@@ -477,6 +502,26 @@ namespace LastLight.Culprit
                     }
                 }
             }
+        }
+
+        float MeasureDistanceToPlayer(Vector3 spawnPos)
+        {
+            if (navPath != null &&
+                NavMesh.SamplePosition(spawnPos, out NavMeshHit spawnHit, 2.0f, NavMesh.AllAreas) &&
+                NavMesh.SamplePosition(playerTransform.position, out NavMeshHit playerHit, 2.0f, NavMesh.AllAreas) &&
+                NavMesh.CalculatePath(spawnHit.position, playerHit.position, NavMesh.AllAreas, navPath) &&
+                navPath.status == NavMeshPathStatus.PathComplete &&
+                navPath.corners.Length >= 2)
+            {
+                float length = 0f;
+                for (int i = 1; i < navPath.corners.Length; i++)
+                {
+                    length += Vector3.Distance(navPath.corners[i - 1], navPath.corners[i]);
+                }
+                return length;
+            }
+
+            return Vector3.Distance(spawnPos, playerTransform.position);
         }
 
         void FindSpawnPointsInScene()
